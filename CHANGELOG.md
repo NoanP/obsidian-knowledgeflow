@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.21.1] - 2026-12-04
+
+### Fixed
+- Reveal the Codex sidebar explicitly on first draft handoff, including when the right sidebar was collapsed.
+- Native Workspace01 validation confirmed KnowledgeFlow update, Copilot activation, existing adapter authentication readiness, 5.6 Luna/low selection and exact unsent draft handoff. The synthetic test draft was cleared without inference.
+- 533 automated tests pass; the bridge test now asserts explicit sidebar reveal.
+
 ## [1.21.0] - 2026-12-04
 
 ### Added

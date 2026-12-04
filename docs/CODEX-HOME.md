@@ -24,4 +24,4 @@ No account secrets, personal adapter paths, model IDs tied to a user or source-v
 
 ## Validation
 
-533 Node tests, including 12 bridge-specific synthetic manager cases. The isolated browser host simulates Copilot explicitly and demonstrates exact draft transfer. It does not run a local agent or call a model. Live native Obsidian/Copilot/authentication/model behavior remains unverified until a separate installation test is authorized and accessible.
+533 Node tests, including 12 bridge-specific synthetic manager cases. The isolated browser host simulates Copilot explicitly and demonstrates exact draft transfer. It does not run a local agent or call a model. Native Workspace01 validation on 2026-12-04 confirmed Copilot Ready with the existing adapter, 5.6 Luna / low, and exact unsent draft transfer. The test draft was cleared without inference. Version 1.21.1 explicitly reveals a previously collapsed first-use sidebar. Model responses and agent tool execution remain untested.

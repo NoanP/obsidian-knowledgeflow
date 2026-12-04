@@ -138,3 +138,7 @@ Browser acceptance used synthetic in-memory records: navigate to Topic hubs, sel
 ## Codex Home (1.21)
 
 533 automated tests pass, including 12 bridge cases: no action on capability check, missing/incompatible runtime, current-app/current-vault root binding, Codex-only session creation, exact unsent text, length limits, concurrency, opening retries, changed drafts and sanitized failures. Browser preview uses an explicitly simulated Copilot manager and modal; input/handoff/clear behavior was inspected. No actual agent session, CLI inference, account sign-in, provider request or native Obsidian integration was executed. Optional Copilot 4.0.20 interfaces were inspected from its official release, not assumed to be stable public APIs.
+
+## Native Workspace01 verification (1.21.1)
+
+On 2026-12-04, BRAT updated Workspace01 to 1.21.0 and Copilot 4.0.20 was activated. Its existing local codex-acp 2.2.2 adapter reported Ready with 5.6 Luna / low. An actual draft handoff created a current-vault Codex chat and preserved the exact synthetic request without sending it; the test draft was cleared. A collapsed first-use sidebar did not reveal itself, prompting the 1.21.1 explicit-reveal fix and regression assertion. No inference/model response was requested. This validates connection/readiness/draft transfer, not agent tool execution, billing or model quality.
