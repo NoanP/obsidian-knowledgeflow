@@ -2,7 +2,7 @@
 
 ## Behavior
 
-Enter up to 8,000 characters in the compact Home input and choose **In Codex öffnen / Open in Codex**. KnowledgeFlow explicitly creates a Codex session in the current vault’s global scope, copies the exact entered text into its unsent draft and opens Copilot’s agent view. Send the draft there to start. Replies, tool activity, approvals, permission modes and cancellation stay in the existing agent chat. This is a draft handoff, not an inline conversation renderer or immediate model dispatch.
+Enter up to 8,000 characters in the slim centered input below the Synapsenraum canvas and choose the **↑** button (**In Codex öffnen / Open in Codex**). KnowledgeFlow explicitly creates a Codex session in the current vault’s global scope, copies the exact entered text into its unsent draft and opens Copilot’s agent view. Send the draft there to start. Replies, tool activity, approvals, permission modes and cancellation stay in the existing agent chat. This is a draft handoff, not an inline conversation renderer or immediate model dispatch.
 
 Empty/oversize input and unavailable/incompatible setup disable the action. Draft text remains in plugin memory across normal view navigation and is cleared after successful handoff or explicit Clear, and on unload. It is not saved as a KnowledgeFlow note or setting. Copilot may retain its own draft/session/history according to its settings. Repeated clicks are serialized; a failed view opening reuses the already-created unsent session for the same text. Changing the text creates a separate unsent chat and preserves the earlier transferred draft.
 

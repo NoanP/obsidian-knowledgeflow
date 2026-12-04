@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.21.2] - 2026-12-04
+
+### Changed
+- Move the Codex input out of the left navigation and center it below the Synapsenraum canvas.
+- Replace the large card with a narrow 560px composer, one-line input, compact open/clear icons and a quiet status line. Retain accessible labels, draft handoff and error feedback.
+- Preserve the 3D view and navigation; narrow layouts place the composer after the graph.
+
 ## [1.21.1] - 2026-12-04
 
 ### Fixed

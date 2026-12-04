@@ -142,3 +142,7 @@ Browser acceptance used synthetic in-memory records: navigate to Topic hubs, sel
 ## Native Workspace01 verification (1.21.1)
 
 On 2026-12-04, BRAT updated Workspace01 to 1.21.0 and Copilot 4.0.20 was activated. Its existing local codex-acp 2.2.2 adapter reported Ready with 5.6 Luna / low. An actual draft handoff created a current-vault Codex chat and preserved the exact synthetic request without sending it; the test draft was cleared. A collapsed first-use sidebar did not reveal itself, prompting the 1.21.1 explicit-reveal fix and regression assertion. No inference/model response was requested. This validates connection/readiness/draft transfer, not agent tool execution, billing or model quality.
+
+## Minimal Codex composer (1.21.2)
+
+533 automated tests pass. Isolated browser inspection confirmed a centered 560px one-line composer below the 3D canvas, accessible icon actions, default disabled empty state and unchanged exact draft transfer through the simulated Copilot manager. No actual model request was sent.
