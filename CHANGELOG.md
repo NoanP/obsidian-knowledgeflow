@@ -2,6 +2,22 @@
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-04
+
+### Added
+- Local DOCX import alongside PDF/TXT/Markdown: bounded ZIP/CRC checks, data-only WordprocessingML main-body text and tables, no external relationship fetching or extra runtime dependency.
+- Explicit unchecked “Open in synapse space after capture” option. Captured sources are selected with hidden-source/search/neighborhood filters cleared; camera stays intact. Selected sources remain accessible across graph display caps.
+- Ten real-browser DOCX checks and end-to-end DOCX/Markdown capture-to-graph verification, including an existing Markdown wikilink edge.
+- File assistant for captured files and imported note/chat sources: local extractive summaries with exact source passages, page references and individually selectable related-note candidates.
+- Unchecked selections, editable title, frozen complete preview and a separate explicit publication confirmation. Approval creates one knowledge page with real source/selected-note graph connections.
+- Strict `file-assist` journaling, pinned source/target conflict checks, deterministic duplicate protection and recovery from frozen approved outputs without reranking.
+- Persistent original-passage evidence controls on published summary notes, German/English output and bounded, disclosed local processing. Imported markup is escaped rather than activated.
+
+### Validation
+- 521 automated tests, including 27 file-assistant and eight additional import/graph cases covering read-only previews, stale inputs, exact evidence, scope, idempotency, interrupted writes, forged plans, chat branches and graph edges.
+- Isolated browser preview checked unchecked defaults, passage/link selection, complete preview, evidence, approval and the resulting linked note, with light/dark inspection. Synthetic data only; no Obsidian or TaskFlow changes.
+- No new runtime dependency, cloud request or embedding call. Extractive selection and lexical/concept links remain limited; native Obsidian/mobile validation is separate.
+
 ## [1.19.0] - 2026-11-27
 
 ### Added

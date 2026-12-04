@@ -66,3 +66,9 @@ Hubs introduce no persistent record, setting or file schema. The view derives ta
 ## File inbox (1.19)
 
 DateiInbox envelopes/acceptance receipts are internal Markdown records explicitly excluded from the knowledge scan. Original envelopes contain canonical base64 bytes and hashes; acceptance writes a frozen extracted source with exact page offsets and an independent reference receipt. Never index the base64 payload or treat these inbox records as knowledge. [Storage overhead, identity, recovery and bounds](FILE-INBOX.md).
+
+## File assistant (1.20)
+
+A new published page uses existing sourceRefs/related fields and `fileAssistant: {version:1,key,sourcePath,sourceHash,sourceTitle,passages}` metadata. Each stored passage retains exact section, offsets, text and page. The stable approval key identifies the source snapshot, language, title, selected passages and target snapshots. Transient proposals are not persisted. A strict `file-assist` journal includes the frozen approval, source/target read pins, exactly one create-only page and audit. Version-1 helpers reconstruct exact approved output for recovery without reranking; changed dependencies or an edited output block replay. No existing source, target, task or setting is modified. [Workflow and limits](FILE-ASSISTANT.md).
+
+DOCX file sources use `importInfo.format: docx-extraction-v1`, `fileInbox.pdf: false`, and one `docx-text` extraction section in the existing page-map envelope. The logical section has no claimed original pagination. The source/receipt/journal schema remains create-only. Direct graph navigation is transient view state, not a stored import setting or new graph record. Older reviewed plans remain validated without extraction reruns.

@@ -754,3 +754,6 @@
 
 /* File inbox stays within the active vault theme. */
 .kf-file-inbox>p{line-height:1.7}.kf-file-drop{padding:24px;margin:16px 0;border:1px dashed var(--kf-line);border-radius:10px;background:var(--background-secondary)}.kf-file-drop p{margin-top:0;color:var(--kf-quiet)}.kf-file-drop input{max-width:100%}.kf-file-page{margin:12px 0;padding:12px;border:1px solid var(--kf-line);border-radius:8px}.kf-file-page summary{cursor:pointer;font-weight:600}.kf-file-inbox .kf-kb-card h3{overflow-wrap:anywhere}
+
+/* Reviewed file summaries inherit the vault palette. */
+.kf-file-assistant .kf-form-field input{width:100%;min-width:0}.kf-file-assistant .kf-file-page{overflow-wrap:anywhere}.kf-file-assistant .kf-kb-check{align-items:flex-start}.kf-file-assistant .kf-answer-quote{margin:12px 0}.kf-file-assistant>pre{line-height:1.7}

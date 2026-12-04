@@ -1,8 +1,16 @@
-# KnowledgeFlow 1.19
+# KnowledgeFlow 1.20
 
 A local Markdown workspace connecting sources, reviewed knowledge and everyday work in Obsidian. An independent project derived from [TaskFlow 0.17.3](https://github.com/NoanP/obsidian-taskflow/tree/468af48c96bb9a4c87a5443c426d49937b1998d4).
 
 **This repository does not update TaskFlow or install anything in Obsidian.** The plugin uses a distinct identity and an independent `KnowledgeFlow/` folder. There is no automatic migration or reading of TaskFlow tasks/settings. Keep using the existing installation unchanged until you explicitly choose a separate test.
+
+## New in 1.20: DOCX import, direct graph access and reviewed file assistance
+
+**Wissen & Quellen → Datei-Inbox** accepts PDF, DOCX, TXT and Markdown (`.md`). DOCX import reads main-body paragraphs and tables locally as text; formatting, images and original pagination are not retained. Before capture, inspect the text and check approval. Choose **Nach der Aufnahme im Synapsenraum öffnen / Open in synapse space after capture** to immediately select the captured source in the 3D network. Existing unambiguous wikilinks form real connections; other links remain reviewable suggestions. [Supported formats and limits](docs/FILE-INBOX.md).
+
+Choose **Datei-Assistent / File assistant** on a captured file or imported source. The assistant proposes a local extractive summary: ranked, unchanged original passages with direct evidence links, plus related-note candidates based on shared words and German/English concept groups. Nothing is preselected. Choose passages and optional connections, inspect the complete frozen preview and explicitly approve **Als Wissensnotiz veröffentlichen / Publish as knowledge note**.
+
+Approval creates one published knowledge note linked to the pinned source and chosen notes, with journaled conflict checks and recovery. Original files, captured sources and existing notes remain unchanged. No cloud, generative model, embedding call or extra setup is involved. This is a selection of original text, not a freely written AI abstract; matching does not establish factual agreement. [Workflow, privacy, limits and recovery](docs/FILE-ASSISTANT.md).
 
 ## New in 1.19: reviewed file inbox with PDFs and local OCR
 
