@@ -1,8 +1,14 @@
-# KnowledgeFlow 1.21
+# KnowledgeFlow 1.22
 
 A local Markdown workspace connecting sources, reviewed knowledge and everyday work in Obsidian. An independent project derived from [TaskFlow 0.17.3](https://github.com/NoanP/obsidian-taskflow/tree/468af48c96bb9a4c87a5443c426d49937b1998d4).
 
 **This repository does not update TaskFlow or install anything in Obsidian.** The plugin uses a distinct identity and an independent `KnowledgeFlow/` folder. There is no automatic migration or reading of TaskFlow tasks/settings. Keep using the existing installation unchanged until you explicitly choose a separate test.
+
+## New in 1.22: inline Codex conversation
+
+Chat with Codex directly in KnowledgeFlow, above the centered Home input. **Enter** sends and **Shift+Enter** adds a line. Replies stream into the conversation; follow-up questions reuse the same KnowledgeFlow-owned session without opening Copilot’s sidebar. Stop a reply or start a new chat. Tool permissions, agent questions and gated plans can be reviewed and answered inline.
+
+This explicitly requested conversation uses the already configured optional Copilot/Codex backend and account. It sends only after your action, never on Home load, and does not automatically attach notes. Existing agent permissions/costs apply; KnowledgeFlow’s separate API budgets and knowledge journal do not cover this external agent’s actions. No automatic approvals, credential copying or provider fallback. [Workflow, session limits and validation](docs/CODEX-HOME.md).
 
 ## New in 1.21: Codex entry on Home
 

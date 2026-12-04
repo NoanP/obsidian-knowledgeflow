@@ -2,6 +2,22 @@
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-12-04
+
+### Added
+- Inline Codex conversation directly above the centered Home input: explicit send, streaming replies, follow-up messages in the same owned session, stop and new chat. No Copilot sidebar activation.
+- One-time tool approval/rejection with exact current snapshots, inline agent questions and gated plan approval/rejection. No automatic approval or persistent allow rules.
+- Transcript continuity across view navigation, per-view listener cleanup, startup cancellation and sanitized failures without automatic prompt retries. Responses render as inert text; visible history is bounded without changing Copilot’s underlying session.
+
+### Changed
+- Replace the old draft-only sidebar handoff. Enter sends, Shift+Enter inserts a line break. Existing Copilot/Codex authentication, model and agent permissions remain in use.
+- Agent actions and costs continue to follow Copilot/Codex; they do not use KnowledgeFlow’s separate API budget or knowledge journal.
+
+### Validation
+- 539 automated tests pass, including 18 current Codex bridge/chat cases. Obsolete draft-handoff code/tests were removed.
+- Isolated simulated browser checks cover streamed reply, follow-up context, tool rejection, question answers and navigation continuity. No real model inference was used for repository validation.
+- Workspace01 installation only; Vault1 and TaskFlow remain unchanged.
+
 ## [1.21.2] - 2026-12-04
 
 ### Changed

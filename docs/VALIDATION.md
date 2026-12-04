@@ -146,3 +146,7 @@ On 2026-12-04, BRAT updated Workspace01 to 1.21.0 and Copilot 4.0.20 was activat
 ## Minimal Codex composer (1.21.2)
 
 533 automated tests pass. Isolated browser inspection confirmed a centered 560px one-line composer below the 3D canvas, accessible icon actions, default disabled empty state and unchanged exact draft transfer through the simulated Copilot manager. No actual model request was sent.
+
+## Inline Codex conversation (1.22)
+
+539 automated tests pass, including 18 current bridge/chat tests: current-vault scope, explicit Codex dispatch without sidebar activation, conversation reuse, cancellation before/after send, concurrent-send rejection, input preservation, no hidden retries, manager replacement, subscription cleanup, exact one-time permission snapshots, oversized action rejection, keyed question responses, gated plan decisions and bounded inert transcript text. Isolated browser simulation verified streamed text, follow-up turns, one-time tool rejection, inline questions and view-navigation continuity. Repository tests did not invoke a real agent/model. Native connection readiness was already verified in 1.21; successful live inference remains outside this validation claim.
