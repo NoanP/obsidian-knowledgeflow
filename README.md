@@ -1,8 +1,14 @@
-# KnowledgeFlow 1.20
+# KnowledgeFlow 1.21
 
 A local Markdown workspace connecting sources, reviewed knowledge and everyday work in Obsidian. An independent project derived from [TaskFlow 0.17.3](https://github.com/NoanP/obsidian-taskflow/tree/468af48c96bb9a4c87a5443c426d49937b1998d4).
 
 **This repository does not update TaskFlow or install anything in Obsidian.** The plugin uses a distinct identity and an independent `KnowledgeFlow/` folder. There is no automatic migration or reading of TaskFlow tasks/settings. Keep using the existing installation unchanged until you explicitly choose a separate test.
+
+## New in 1.21: Codex entry on Home
+
+The compact **Codex** input on Home opens your exact request as an **unsent draft** in a new Copilot Codex chat for the current vault. Send it there to start the agent; replies, permissions and cancellation stay in Copilot. This reuses an installed Copilot 4.x Codex backend and its local adapter/account/model settings. It does not reuse another vault’s chat or automatically attach notes. Missing/incompatible setup is shown clearly and disables handoff. No credentials, context files or account identifiers are embedded in KnowledgeFlow.
+
+Copilot is an optional separately installed desktop plugin. The bridge targets capability-checked internal Copilot 4.x interfaces verified against 4.0.20, not a guaranteed stable public API. Native live-agent validation remains separate. No automatic installation, provider call or inference happens from loading Home. [Setup, draft workflow and limits](docs/CODEX-HOME.md).
 
 ## New in 1.20: DOCX import, direct graph access and reviewed file assistance
 

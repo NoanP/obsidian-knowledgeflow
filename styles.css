@@ -757,3 +757,7 @@
 
 /* Reviewed file summaries inherit the vault palette. */
 .kf-file-assistant .kf-form-field input{width:100%;min-width:0}.kf-file-assistant .kf-file-page{overflow-wrap:anywhere}.kf-file-assistant .kf-kb-check{align-items:flex-start}.kf-file-assistant .kf-answer-quote{margin:12px 0}.kf-file-assistant>pre{line-height:1.7}
+
+.kf-codex-home{margin:18px 0 14px;padding:12px;border:1px solid var(--background-modifier-border);border-radius:10px;background:var(--background-secondary);}.kf-codex-home .kf-form-field{display:block;margin:8px 0}.kf-codex-home label>span{display:block;font-size:12px;color:var(--text-muted);margin-bottom:5px}.kf-codex-home textarea{width:100%;min-height:76px;max-height:220px;resize:vertical;font:inherit;line-height:1.45}.kf-codex-home p{font-size:11px;line-height:1.45;margin:7px 0}.kf-codex-home-actions{display:flex;flex-wrap:wrap;gap:6px}.kf-codex-home-actions button{font-size:12px}.kf-codex-home [role=alert]:empty{display:none}
+
+.kf-synapse-sidebar{max-height:100%;overflow-y:auto;scrollbar-width:thin;pointer-events:auto}.kf-codex-home{pointer-events:auto}.kf-root .kf-codex-home .kf-primary{background:#343a40;color:#f0f1f2;border-color:#4b5158}.kf-root .kf-codex-home .kf-primary:disabled{opacity:.45}.kf-codex-home textarea{background:#171b20;color:#e9ebed;border-color:#454b52}

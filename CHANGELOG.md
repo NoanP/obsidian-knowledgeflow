@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-04
+
+### Added
+- Compact Home input for the existing optional Copilot Codex backend. Explicit handoff creates a new current-vault Codex session and transfers exact text as an unsent draft; send it in the agent chat to begin.
+- Desktop/current-vault and Copilot 4.x capability checks, explicit Codex selection, missing-setup status, bounded transient input and credential-safe errors.
+- Duplicate-click guard and reuse of an already transferred draft after an opening failure. No credential reads, automatic note attachment, background model calls or new runtime dependency.
+
+### Validation
+- 533 automated tests pass, including 12 bridge cases for vault isolation, Codex-only selection, draft-only behavior, concurrent clicks, retries and errors.
+- Isolated simulated Copilot browser preview verifies the Home input, exact draft handoff, disabled empty action and return/clear state. No real CLI/account/model request was run. Live native Copilot integration remains unverified.
+- Existing Vault1 and TaskFlow remain unchanged. Copilot installation/configuration is separate from the KnowledgeFlow release.
+
 ## [1.20.0] - 2026-12-04
 
 ### Added
