@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [1.24.0] - 2026-12-07
+
+### Added
+- Folder batch approval in the File inbox: select a detected folder, include nested files, choose up to 20 documents, inspect their full extracted texts and approve a reviewed selection together.
+- Unchecked review selections and a separate collective confirmation. Accepted source nodes are available in the Synapsenraum, with an explicit navigation button. Existing sources are reused; links require their existing separate review.
+- Grouped byte aliases, per-document extraction errors, a 3-million-character combined preview bound and visible omitted/error counts. First-capture provenance remains unchanged.
+- Frozen session previews independent of the three-document single-review cache. Validate all selected staged originals before starting; each file uses the existing strict journal with recovery. Stop on first capture failure and report successful, failed and unstarted files separately. No all-or-nothing transaction claim.
+
+### Validation
+- Automated coverage for multi-document previews, selection, frozen data, aliases, duplicates, stale stages, interrupted capture/recovery, bounds, cancellation and replay rejection. Full test results and preview limitations: docs/VALIDATION.md.
+- No automatic adoption, provider call, original modification or change to Vault1/TaskFlow.
+
 ## [1.23.0] - 2026-12-07
 
 ### Added

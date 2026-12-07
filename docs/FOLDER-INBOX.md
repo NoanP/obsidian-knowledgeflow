@@ -33,3 +33,20 @@ The existing inbox list still displays at most 100 staged envelopes / 32 MiB of 
 The watcher uses [Obsidian Vault metadata and binary APIs](https://docs.obsidian.md/plugins/vault), scoped to the owned inbox. Directory drop follows [MDN’s repeated readEntries guidance](https://developer.mozilla.org/en-US/docs/Web/API/DataTransferItem/webkitGetAsEntry), including Chromium’s directory batches beyond the first 100 entries.
 
 555 automated tests, including 16 folder cases, plus a synthetic in-memory vault-folder UI fixture. Native OneDrive synchronization, mobile and real picker/drop workflows remain separate validation tasks. Repository validation does not read user documents or touch Vault1/TaskFlow.
+
+
+## Gemeinsame Prüfung und Freigabe (1.24)
+
+1. Unter **Wissen & Quellen → Datei-Inbox → Ordner-Sammelfreigabe** den erkannten Ordner auswählen und **Ordner gemeinsam prüfen** öffnen. **Ordner aktualisieren** lädt neu erkannte Ablagen.
+2. Einzelne Dateien oder **Bis zu 20 Dateien auswählen** wählen. Unterordner sind enthalten; bytegleiche Dateien erscheinen einmal mit ihren erkannten Pfaden. Bereits aufgenommene Dateien sind gekennzeichnet und nicht erneut auswählbar.
+3. **Gemeinsame Vorschau erstellen** liest nur diese Auswahl. Jede Seite bzw. jeder Textabschnitt bleibt vollständig einsehbar. OCR verwendet die Einstellungen der Datei-Inbox. Fehlerhafte oder über der gemeinsamen Textgrenze liegende Dokumente werden sichtbar ausgeschlossen, niemals still gekürzt.
+4. Nach dem Lesen die gewünschten Dateien markieren (optional **Alle geprüften Dateien auswählen**), die separate Sammelfreigabe bestätigen und **Auswahl ins Synapsennetz aufnehmen** wählen. Eine geänderte Dateiauswahl setzt die Bestätigung zurück.
+5. Die Ergebnisse nennen jede aufgenommene, wiederverwendete, fehlgeschlagene oder nicht begonnene Datei. Über **Im Synapsenraum ansehen** den vorhandenen Quellknoten öffnen. Verknüpfungen werden nicht erfunden; der Datei-Assistent bleibt ein eigener Freigabeschritt.
+
+### Grenzen und Wiederherstellung
+
+Bis zu 20 unterschiedliche Dokumente / 3 Millionen Textzeichen pro Vorschau; Sitzungsvorschau 30 Minuten gültig. Größere Ordner in mehreren Freigaben abarbeiten. Die Ablageliste zeigt höchstens 100 Umschläge / 32 MiB; Auslassungen und Fehler sind sichtbar. Gruppen sind erkannte, abgelegte Bytefassungen, keine Zusicherung eines vollständigen aktuellen Ordnerbestands. Nicht unterstützte Dateien oder noch auf OneDrive ladende Dateien benötigen die Erkennungsübersicht.
+
+Die erste Herkunft bleibt bei Byte-Duplikaten unverändert. Zusätzliche Pfadzuordnungen aus der Ordnerauswahl gelten für die Sitzung; bei direkt im Vault abgelegten Dateien stellt die nächste stabile Erkennung die Zuordnung wieder her. Unterordner werden in der obersten Ordnergruppe gebündelt. Für eine neue/aktualisierte Fassung nach der Erkennung eine neue Vorschau erstellen.
+
+Die Aufnahme prüft alle ausgewählten Ablagefassungen vor dem ersten Schreibvorgang und schreibt anschließend pro Datei ein eigenes bestehendes `file-accept`-Journal. Keine gemeinsame atomare Transaktion: Bei einem Fehler bleiben abgeschlossene Quellen erhalten; spätere Dateien starten nicht. Unterbrochene Änderungen im Änderungsprotokoll mit frischer Wiederherstellungsvorschau prüfen; eingefrorene Texte werden wiederhergestellt, OCR läuft dabei nicht erneut. Originale werden nicht geändert. Eine neue Sammelvorschau ersetzt die vorherige; keine automatischen Wiederholungen oder Freigaben.

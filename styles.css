@@ -784,3 +784,11 @@
 .kf-codex-pending{max-height:28vh;overflow-y:auto;scrollbar-width:thin}.kf-codex-request{padding:12px;border:1px solid #ffffff25;border-radius:10px;margin-bottom:8px;text-align:left}.kf-root .kf-codex-request h3{font-size:13px;margin:0 0 8px;color:#e9edf3}.kf-codex-request pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;max-height:18vh;overflow:auto;user-select:text}.kf-codex-request label{display:block;font-size:12px}.kf-codex-request label>span{display:block;margin:6px 0}.kf-codex-request textarea{width:100%;font:inherit;min-height:50px}.kf-codex-request button{margin:6px 6px 0 0}.kf-codex-chat-open>.kf-network-home-layout{min-height:200px}
 
 .kf-inbox-folders{padding:14px 16px;margin:14px 0;border:1px solid var(--kf-line);border-radius:10px;background:var(--background-secondary)}.kf-inbox-folders>p{font-size:12px;line-height:1.6;margin:4px 0 10px}.kf-inbox-folders code{display:block;overflow-wrap:anywhere;font-size:12px;margin-bottom:10px}.kf-inbox-folders details{font-size:12px}.kf-inbox-folders details p{overflow-wrap:anywhere}.kf-file-drop label{display:block;margin-top:12px}.kf-file-drop label>span{display:block;margin-bottom:5px}
+
+/* Compact folder review, full readable text and explicit collective approval. */
+.kf-folder-approval{margin:1.25rem 0;padding:1rem;border:1px solid var(--background-modifier-border);border-radius:var(--radius-m,8px)}
+.kf-folder-selection{max-height:28vh;overflow:auto;margin:.75rem 0}
+.kf-folder-choice{display:flex;gap:.65rem;align-items:flex-start;padding:.5rem 0;overflow-wrap:anywhere}
+.kf-folder-document{margin:1rem 0;padding:1rem;border:1px solid var(--background-modifier-border);border-radius:var(--radius-m,8px)}
+.kf-folder-review .kf-import-body{max-height:40vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.kf-folder-review .kf-kb-toolbar{flex-wrap:wrap}

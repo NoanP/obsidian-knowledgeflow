@@ -1,8 +1,12 @@
-# KnowledgeFlow 1.23
+# KnowledgeFlow 1.24
 
 A local Markdown workspace connecting sources, reviewed knowledge and everyday work in Obsidian. An independent project derived from [TaskFlow 0.17.3](https://github.com/NoanP/obsidian-taskflow/tree/468af48c96bb9a4c87a5443c426d49937b1998d4).
 
 **This repository does not update TaskFlow or install anything in Obsidian.** The plugin uses a distinct identity and an independent `KnowledgeFlow/` folder. There is no automatic migration or reading of TaskFlow tasks/settings. Keep using the existing installation unchanged until you explicitly choose a separate test.
+
+## New in 1.24: folder batch approval
+
+In **Wissen & Quellen → Datei-Inbox → Ordner-Sammelfreigabe**, select a detected folder and choose **Ordner gemeinsam prüfen**. Select up to 20 pending files (nested folders included), prepare their combined text preview, choose the reviewed documents and explicitly confirm capture once. Each accepted source becomes a real node in the Synapsenraum. Duplicates reuse existing sources; no links are invented. Failed extraction stays visible and excluded. Interrupted capture stops the remaining files and reports individual results; already committed sources remain, with existing journal recovery for interrupted files. [Workflow and limits](docs/FOLDER-INBOX.md).
 
 ## New in 1.23: folders in the File inbox
 
