@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-07
+
+### Added
+- Detect folders deposited inside `KnowledgeFlow/Wissen/DateiInbox`, including nested supported PDF/DOCX/TXT/Markdown files. Debounced vault events, startup and periodic checks stage stable files through the existing journal; originals remain untouched and no extraction/adoption runs automatically.
+- Folder picker and recursive folder drop, including complete browser directory batches. Relative paths are retained in first-capture provenance; byte duplicates reuse existing staged originals.
+- Detection counts, unsupported-file details, retryable errors, pause/resume and rescan controls. OneDrive reads wait for stable metadata, recheck changes and retry temporary failures on a later scan.
+- Per-file, per-batch, tree-depth and scan bounds; native inbox real-path checks reject outside symlinks. Search/filter state survives staging rerenders.
+
+### Validation
+- 555 automated tests pass, including 16 new folder cases: recursive detection, stable reads, scope exclusions, duplicates, changed/deleted originals, temporary availability, pause/unload, batching, provenance, directory batches and symlink rejection.
+- Synthetic in-memory folder fixture exercises the real watcher and existing capture approval gates. Native folder picker/drop and OneDrive behavior remain separately qualified.
+- No automatic OCR, embedding, model request, graph publication, external directory watcher, original deletion or migration from Vault1/TaskFlow.
+
 ## [1.22.0] - 2026-12-04
 
 ### Added

@@ -28,6 +28,7 @@
 | 1.20 | DOCX/Markdown file import and explicit direct graph navigation; reviewed imported-source summaries and related-note candidates, frozen approval, evidence, conflicts and recovery |
 | 1.21 | Optional current-vault Codex draft entry on Home through Copilot, with explicit handoff and setup checks |
 | 1.22 | Inline Codex conversation above the Home composer: streaming replies, same-session follow-ups, stop and reviewed agent actions without sidebar activation |
+| 1.23 | Recursive vault File inbox folder detection, reviewed staging, folder picker/drop and visible sync/duplicate outcomes |
 | 1.18 | Explicit local neural embedding search, bounded memory index, free paraphrases, model/corpus checks and exact original evidence |
 | 1.17 | Local concept-expanded search and reviewed link matching, word-only mode, pinned explanations and backward-compatible recovery |
 | 1.16 | Rediscovery with explicit importance/review/snooze/hide feedback, durable journaled metadata and age-based selection |

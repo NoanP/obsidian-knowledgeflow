@@ -81,3 +81,7 @@ The unchecked **Nach der Aufnahme im Synapsenraum öffnen** option navigates to 
 Validation: 521 Node tests plus ten browser DOCX cases using native DOMParser/deflate, and synthetic DOCX/Markdown end-to-end capture/direct-node selection. A Markdown wikilink produced the expected real graph edge. Native Obsidian/mobile behavior remains separately unverified.
 
 Format reference: [Microsoft WordprocessingML structure](https://learn.microsoft.com/en-us/office/open-xml/word/structure-of-a-wordprocessingml-document).
+
+## Folders (1.23)
+
+Folders placed directly under `KnowledgeFlow/Wissen/DateiInbox` are detected recursively, and the UI supports folder selection/drop. Recognition stages supported originals only; all existing extraction and approval gates remain. [Full workflow, retry policy, provenance and bounds](FOLDER-INBOX.md).

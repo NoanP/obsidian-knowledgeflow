@@ -1,8 +1,14 @@
-# KnowledgeFlow 1.22
+# KnowledgeFlow 1.23
 
 A local Markdown workspace connecting sources, reviewed knowledge and everyday work in Obsidian. An independent project derived from [TaskFlow 0.17.3](https://github.com/NoanP/obsidian-taskflow/tree/468af48c96bb9a4c87a5443c426d49937b1998d4).
 
 **This repository does not update TaskFlow or install anything in Obsidian.** The plugin uses a distinct identity and an independent `KnowledgeFlow/` folder. There is no automatic migration or reading of TaskFlow tasks/settings. Keep using the existing installation unchanged until you explicitly choose a separate test.
+
+## New in 1.23: folders in the File inbox
+
+Place a folder inside **`KnowledgeFlow/Wissen/DateiInbox`** in your vault. KnowledgeFlow detects supported PDF/DOCX/TXT/Markdown files recursively, waits briefly for stable file metadata and stages them for review. The File inbox also offers **Ordner auswählen / Choose folder** and recursive folder drag-and-drop. Relative paths, duplicate counts, unsupported files and errors remain visible. Pause/resume or rescan from the inbox.
+
+Original folders/files stay intact. Recognition stages local immutable originals only; extraction, knowledge capture and graph inclusion still require the existing preview/approval. Watching is restricted to this inbox subtree, not other vault/external folders. [Workflow, sync behavior and limits](docs/FOLDER-INBOX.md).
 
 ## New in 1.22: inline Codex conversation
 
