@@ -163,3 +163,16 @@ The isolated browser folder fixture recognized five nested originals, staged two
 - 565 automated tests pass (555 existing + 10 batch cases). Covers >3 frozen previews independent of single-file cache eviction, no preview writes, selection, aliases/subfolders, existing-source reuse, stale selected stages before first write, interrupted second-file capture and strict frozen recovery, clear unstarted results, extraction errors, bounds, cancellation, replaced-preview rejection and no replay.
 - Isolated browser fixture: five nested original paths yield three unique supported staged contents (including a DOCX duplicate first captured outside the folder). All approval checkboxes start unchecked. Combined full text previews for Markdown, TXT and DOCX are readable. Collective selection plus separate confirmation captures all three; the group pending count becomes zero and graph count increases from 30 to 33 with no invented edges. This fixture uses simulated PDF/OCR and no real vault data.
 - Native runtime/OneDrive, native chooser/drop and installed OCR remain distinct from synthetic browser and in-memory journal coverage. Production installation verifies the release and availability of the controls; no real files are adopted for testing.
+
+
+## Unreleased point-network redesign: current limits
+
+- Syntax and release identity checks passed. Eight new tests cover exclusive parent RGB values (including case), duplicate names/IDs/membership, missing/unknown parents, source independence, no kind/tag/project inference, immutable data, filter-stable colors, bounded deterministic non-planar layout, uniform points and real-only node/edge counts.
+- Focused graph/category suite: 35 tests passed. The first full run found 573 tests, 571 passed, two existing native embedding transport tests failed because this execution environment denied listening on 127.0.0.1 with EPERM. These failures are not claimed as product fixes or successful tests.
+- Browser visual acceptance remains unperformed: the browser URL policy rejected the offline file preview; no attempt to circumvent that policy was made. A local HTTP preview needs actual technical permission, independent of the user's prior task consent.
+- User category/membership decision pending. No production release, installation, metadata migration or full completion claim. Installed Workspace01 remains 1.24.0 until all necessary decisions and checks succeed.
+
+
+## 1.25 folder-rule authorization and checks
+
+The user supplied the missing rule: actual top-level folders are parents; descendants inherit one unique reference-palette color. Seven additional tests cover nested inheritance, >7 unique colors, reserved colors under addition/removal, invalid registries, safe/root paths, actual-vault-path precedence and settings concurrency/preservation. Together with graph/category coverage, 42 focused tests pass. Local full-suite loopback tests remain subject to the previously recorded EPERM restriction. CI and native installation checks must be reported separately; isolated browser rendering is not claimed where blocked.

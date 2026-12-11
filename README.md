@@ -1,8 +1,14 @@
-# KnowledgeFlow 1.24
+# KnowledgeFlow 1.25
 
 A local Markdown workspace connecting sources, reviewed knowledge and everyday work in Obsidian. An independent project derived from [TaskFlow 0.17.3](https://github.com/NoanP/obsidian-taskflow/tree/468af48c96bb9a4c87a5443c426d49937b1998d4).
 
 **This repository does not update TaskFlow or install anything in Obsidian.** The plugin uses a distinct identity and an independent `KnowledgeFlow/` folder. There is no automatic migration or reading of TaskFlow tasks/settings. Keep using the existing installation unchanged until you explicitly choose a separate test.
+
+## New in 1.25: parent-folder point network
+
+Home shows small colored document points on black with restrained real links, compact navigation and the existing inline Codex chat. Drag to rotate, Shift/right-drag or Pan mode to move the entire model, and wheel/buttons to zoom. No artificial rings, stars or filler notes.
+
+Each eligible document inherits the color of its **actual top-level vault folder**. Subfolders never get independent colors; document type, tags and imported provenance do not override the parent. The folder-color registry persists colors across additions and never reuses the same RGB for different parents. More than seven parents receive distinct related shades. Current graph eligibility and import approval remain unchanged: not every file in the vault is silently imported. Small real collections are sparse and may have only one category. [Rules and validation](docs/SYNAPSENRAUM.md).
 
 ## New in 1.24: folder batch approval
 

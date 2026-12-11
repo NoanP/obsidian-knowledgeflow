@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+## [1.25.0] - 2026-12-11
+
+### Changed
+- Home now uses the approved black point-network direction: uniformly small document points, very faint real relations, a same-color selection outline, compact header/search, narrow sidebar, eight function shortcuts and direct inbox/search/review navigation. Inline Codex stays below the graph.
+- Parent categories follow the actual top-level vault folder of each eligible knowledge document. Every descendant inherits one parent color, independent of kind/tags/source content. Each parent receives a distinct color from the reference palette; additional folders receive distinct related shades instead of reusing RGB values.
+- Persisted folder-color registry preserves existing colors when new folders appear. Category conflicts are visible, never silently repaired. No note moves, source rewrites, content-based category guessing or automatic inclusion of unreviewed/foreign notes.
+- Seeded folder groups use the existing deterministic non-planar 3D force layout. Whole-model pan, rotation, zoom, filtering, camera state and accessibility fallbacks remain available. Counts represent real documents only, without decorative filler particles.
+
+### Validation and limits
+- Focused geometry/category tests cover inheritance, unique colors beyond seven parents, stable allocation, conflicting registries, safe paths, immutable sources, persistence and existing camera/selection behavior. Full CI results are checked before release installation.
+- Local loopback transport tests and the isolated browser preview are blocked by this environment's network/file-URL restrictions. These are documented as validation limitations, not successful local checks. Native installation/layout/camera checks are separate.
+- Current reviewed Workspace01 knowledge resides under the top-level KnowledgeFlow folder, so that corpus intentionally has one category color. Synthetic preview colors do not imply extra real categories.
+
 ## [1.24.0] - 2026-12-07
 
 ### Added

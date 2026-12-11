@@ -792,3 +792,44 @@
 .kf-folder-document{margin:1rem 0;padding:1rem;border:1px solid var(--background-modifier-border);border-radius:var(--radius-m,8px)}
 .kf-folder-review .kf-import-body{max-height:40vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 .kf-folder-review .kf-kb-toolbar{flex-wrap:wrap}
+
+/* Point-network home: actual document points, no decorative orbit/galaxy layer. */
+.kf-point-home{background:#000;--kf-point-line:#ffffff12;--kf-ink:#e1e3e5;--kf-quiet:#92979c}
+.kf-point-home-header{display:flex;align-items:center;gap:20px;min-height:48px;padding:8px 16px;flex:none;border-bottom:1px solid #ffffff0a;color:#dfe2e4;background:#050506}
+.kf-point-home-brand{font-size:11px;font-weight:600;letter-spacing:.13em}.kf-point-vault{font-size:11px;color:#93989c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px}
+.kf-root .kf-point-home-header input{width:min(380px,40%);margin-left:auto;margin-right:18%;padding:5px 12px;height:29px;min-height:29px;border:1px solid #ffffff19;border-radius:7px;background:#ffffff03;color:#e0e2e5;font-size:12px;box-shadow:none}
+.kf-point-home>.kf-network-home-layout{background:#000;flex:1;min-height:500px}
+.kf-point-home .kf-synapse-sidebar{width:220px;padding:12px;gap:10px;background:#050506;max-height:100%;overflow:auto}
+.kf-point-intro{border:1px solid var(--kf-point-line);padding:14px;border-radius:7px;background:#ffffff02}
+.kf-point-home .kf-synapse-date{font-size:11px;line-height:1.4;margin:0 0 14px;color:#b4b8bc}
+.kf-point-home .kf-synapse-greeting{font-size:15px!important;line-height:1.45!important;margin:0 0 15px!important}
+.kf-point-home .kf-synapse-eyebrow{font-size:11px!important;letter-spacing:0;text-transform:none;margin:0 0 7px;color:#90969c}
+.kf-point-home .kf-synapse-thought{font-size:12px;line-height:1.65;color:#c2c6ca;margin:0;max-width:none}
+.kf-point-home .kf-network-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
+.kf-root .kf-point-home button.kf-network-tile{min-height:62px;flex-direction:column;justify-content:center;text-align:center;gap:8px;padding:8px!important;border-color:#ffffff0d!important;border-radius:6px!important;background:#ffffff03!important;font-size:11px}
+.kf-point-home .kf-network-tile-icon svg{width:17px;height:17px}
+.kf-point-knowledge{border:1px solid var(--kf-point-line);border-radius:7px;padding:10px;display:grid;gap:3px;background:#ffffff02}
+.kf-point-knowledge button{font-size:12px!important;justify-content:flex-start;text-align:left!important;background:transparent!important;box-shadow:none!important;border:0!important;white-space:normal}
+.kf-point-knowledge .kf-synapse-knowledge{margin:0 0 5px;padding:4px!important;color:#e2e5e7!important;font-weight:500}
+.kf-point-home .kf-quick-note-actions{margin:0}.kf-point-home .kf-quick-note-actions button{font-size:11px;padding:4px 8px}
+.kf-network-home .kf-point-home .kf-graph3d{left:220px;background:#000;--kf-canvas:#000;--kf-quiet:#92979c}
+.kf-network-home .kf-point-home .kf-synapse-title{top:14px;left:16px;font-size:11px;font-weight:400;letter-spacing:.08em;color:#7d838a}
+.kf-point-home .kf-synapse-tools{top:10px;left:auto;right:14px;max-width:calc(100% - 28px);width:auto}
+.kf-point-home .kf-synapse-tools[open]{background:#111315;border:1px solid #ffffff1c;border-radius:7px}
+.kf-point-home .kf-synapse-tools>summary{font-size:11px;letter-spacing:0;padding:5px 9px}
+.kf-network-home .kf-point-home .kf-graph3d-count{bottom:10px;left:16px;max-width:50%;font-size:11px}
+.kf-point-home .kf-synapse-legend{left:16px;bottom:42px;max-width:calc(100% - 32px);font-size:11px}
+.kf-network-home .kf-point-home .kf-graph3d-help{bottom:10px;right:14px;max-width:47%;font-size:10px;color:#858b91}
+.kf-network-home .kf-point-home .kf-graph3d-controls{bottom:42px;right:14px;max-width:calc(100% - 32px);background:#101214df}
+.kf-network-home .kf-point-home .kf-graph3d-empty{left:24px;right:24px}
+.kf-point-selection{position:absolute;width:12px;height:12px;margin-left:-6px;margin-top:-6px;border:1px solid;border-radius:50%;pointer-events:none;z-index:2}.kf-point-selection[hidden]{display:none}
+.kf-point-home .kf-codex-home{width:min(490px,calc(100% - 40px));background:#000;margin:10px auto 12px}.kf-point-home .kf-codex-composer{border-radius:7px;background:#ffffff03}.kf-point-home .kf-codex-composer textarea{font-size:12px}
+@container knowledgeflow (max-width:680px){
+.kf-point-home-header{flex-wrap:wrap;gap:7px 12px}.kf-root .kf-point-home-header input{width:100%;margin:0;flex-basis:100%}
+.kf-point-home .kf-synapse-sidebar{position:relative;width:100%;max-height:none;padding:12px;background:#050506}
+.kf-point-home .kf-network-actions{grid-template-columns:repeat(4,minmax(0,1fr))}.kf-root .kf-point-home button.kf-network-tile{min-height:58px}
+.kf-point-home .kf-point-knowledge{grid-template-columns:repeat(2,minmax(0,1fr))}.kf-point-knowledge .kf-synapse-knowledge{grid-column:1/-1}
+.kf-network-home .kf-point-home .kf-graph3d{left:auto;min-height:500px}.kf-point-home .kf-synapse-tools{top:38px}
+.kf-network-home .kf-point-home .kf-graph3d-count{max-width:none;left:12px;bottom:31px}.kf-network-home .kf-point-home .kf-graph3d-help{left:12px;bottom:10px;max-width:none;text-align:left}
+.kf-network-home .kf-point-home .kf-graph3d-controls{bottom:100px}.kf-point-home .kf-synapse-legend{bottom:65px;left:12px;max-width:calc(100% - 24px)}
+}

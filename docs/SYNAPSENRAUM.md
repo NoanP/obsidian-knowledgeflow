@@ -42,3 +42,16 @@ Browser acceptance and automated fixtures cover these behaviors with synthetic d
 ## Delivery boundary
 
 Only the independent KnowledgeFlow repository/release changes. No existing TaskFlow repository, Obsidian vault, plugin installation or settings are modified by this delivery.
+
+
+## Parent-folder point network (1.25)
+
+This supersedes the former note-type palette and degree-based node sizes. Actual top-level vault folders define parent categories. For example, `Arbeit/Projekt/Notiz.md` and `Arbeit/Referenzen/Quelle.md` inherit exactly the same Arbeit color; `Lernen/...` has its own color. Folder scope comes from the actual stored vault path, not an imported file's former external path. Within the present owned-knowledge graph, documents under `KnowledgeFlow/Wissen/...` therefore share the parent KnowledgeFlow. Existing source/inbox publication gates remain unchanged; the redesign does not automatically import arbitrary files or move notes into new folders.
+
+A validated `settings.graphCategories` registry of version 2 stores mode `top-folder` and category entries containing the exact normalized top folder, stable ID, name and unique hex RGB. New parents use an unused reference color; after the seven reference hues, distinct nearby shades are allocated without recycling another parent's RGB. Existing entries remain reserved when parents disappear, so adding earlier-sorting parents or reopening a vault does not recolor existing categories. Invalid registries remain visible and are not silently reset. Root-level documents without a folder cannot invent a parent; any such unresolved eligible record is visibly diagnostic grey. Existing explicit version-1 mappings remain supported for reviewed configurations.
+
+Registry persistence uses the existing serialized settings update, preserves unrelated settings and checks the previous registry before replacing it. No document body or frontmatter changes. The first seven parent colors use gold, green, turquoise, blue, pink, coral and violet; these refer to actual parent identities, never inferred note kinds. All descendants retain their parent's color during selection, hovering, filters and navigation. A thin same-color outline identifies a selected ordinary-sized point.
+
+The point model remains genuinely three-dimensional. No orbits, galaxy textures, decorative stars or invented document nodes/edges. Deterministic seeded folder centers influence the existing force layout; full-model pan is unrestricted, with rotation, wheel/buttons/pinch zoom, keyboard access and camera persistence. Small real corpora remain sparse. A synthetic fixture can demonstrate multiple parents without adding fake production notes.
+
+Local browser preview and two loopback test cases require technical local-network permission. Where unavailable, record that limitation explicitly and distinguish CI and native production checks from an isolated browser rendering check. No claim of production-scale driver performance or mobile certification.
