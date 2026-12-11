@@ -99,3 +99,22 @@ test('WebGL submits only real graph vertices and links, then frees resources onc
 });
 test('graphics context interruption preserves the model camera and selectors',()=>{const h=spatialHost([page('a'),page('b')]);k.renderKnowledgeGraph(h.view,h.root);h.flush();const before=JSON.stringify(h.view.kbGraphCamera);h.canvas().listeners.webglcontextlost({preventDefault(){}});assert.ok(h.all().some(e=>e.text?.includes('Grafik unterbrochen')));const picker=h.label('Notiz auswählen');picker.value='KnowledgeFlow/Wissen/Seiten/a.md';picker.onchange();h.flush();assert.equal(JSON.stringify(h.view.kbGraphCamera),before);h.canvas().listeners.webglcontextrestored();h.flush();assert.equal(JSON.stringify(h.view.kbGraphCamera),before);h.view.graphCleanup();assert.equal(h.frames.size,0);});
 test('large sparse networks have organic bounds instead of Cartesian clipping walls',()=>{const graph=k.kbGraph(Array.from({length:180},(_,i)=>page('sample-'+i,{related:i?['sample-'+(i-1)]:[]})),{limit:500}),nodes=k.kbGraphLayout3D(graph);for(const axis of ['x','y','z']){const extent=Math.max(...nodes.map(n=>Math.abs(n[axis]))),wallCount=nodes.filter(n=>Math.abs(Math.abs(n[axis])-extent)<.001).length;assert.ok(wallCount<5,'Most nodes must not be clipped onto a bounding wall');}assert.ok(nodes.every(n=>Math.hypot(n.x,n.y,n.z)<=230.001));assert.equal(graph.edges.length,179);});
+
+test('ordinary topic folders require explicit graph-only approval and inherit one parent color',async()=>{
+ const calls=[],files=['Anleitungen/Anleitungen.md','Anleitungen/setup scripts/Start.md','Anleitungen/setup scripts/Unterordner/Info.md','Privat/Geheim.md','Anleitungen/.intern/hidden.md'].map(path=>({path,stat:{size:90}}));
+ const bodies={'Anleitungen/Anleitungen.md':'[[Start]]','Anleitungen/setup scripts/Start.md':'---\nthema: Anleitungen\n---\n[[Info]]\n```\n[[Anleitungen]]\n```','Anleitungen/setup scripts/Unterordner/Info.md':'Notiz'};
+ const plugin={settings:{graphNoteFolders:['Anleitungen']},app:{vault:{getMarkdownFiles:()=>files,read:async file=>{calls.push(file.path);return bodies[file.path];}}}};
+ const result=await k.kbReadGraphFolders(plugin);assert.equal(result.records.length,3);assert.equal(result.issues.length,0);assert.ok(calls.every(p=>p.startsWith('Anleitungen/')&&!p.includes('/.')));assert.equal(k.kbGraph(result.records).nodes.length,0);
+ const own=page('own'),graph=k.kbGraph([own,...result.records],{folders:['Anleitungen']});assert.equal(graph.nodes.length,4);assert.equal(graph.edges.length,2);assert.ok(result.records.every(r=>r.meta.state==='graph'&&r.meta.kind==='note'));assert.ok(!result.records[1].body.startsWith('---'));
+ const old=k.kbFolderCategoryConfig(k.kbGraph([own])).registry,next=k.kbFolderCategoryConfig(graph,old);assert.equal(next.errors.length,0);const model=k.kbGraphCategoryModel(graph,next.mapping,{folders:['Anleitungen']}),category=model.categories.find(c=>c.name==='Anleitungen');assert.ok(category);assert.notEqual(category.color,old.categories[0].color);assert.ok(model.nodes.filter(n=>n.id.startsWith('Anleitungen/')).every(n=>n.categoryColor===category.color));assert.equal(next.registry.categories.find(c=>c.folder==='KnowledgeFlow').color,old.categories[0].color);
+ assert.equal(k.kbGraph([own,...result.records],{folders:[]}).nodes.length,1);
+});
+test('folder opt-in reads nothing by default and rejects hidden, internal, duplicate and traversal selections',async()=>{
+ for(const selection of [undefined,[],['KnowledgeFlow'],['../Privat'],['Anleitungen/Unter'],['.obsidian'],['Anleitungen','Anleitungen']]){
+  let reads=0;const result=await k.kbReadGraphFolders({settings:{graphNoteFolders:selection},app:{vault:{getMarkdownFiles:()=>[{path:'Anleitungen/a.md'}],read:async()=>{reads++;return 'x';}}}});assert.equal(reads,0);assert.equal(result.records.length,0);
+ }
+});
+test('folder graph read errors and limits remain visible without modifying notes',async()=>{
+ const file={path:'Anleitungen/a.md',stat:{size:600000}},plugin={settings:{graphNoteFolders:['Anleitungen']},app:{vault:{getMarkdownFiles:()=>[file],read:async()=>{throw Error('unexpected read');}}}};
+ let result=await k.kbReadGraphFolders(plugin);assert.equal(result.records.length,0);assert.equal(result.issues.length,1);file.stat.size=10;result=await k.kbReadGraphFolders(plugin);assert.equal(result.issues.length,1);assert.match(result.issues[0].error,/unexpected read/);
+});

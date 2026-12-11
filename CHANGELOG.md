@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.25.2] - 2026-12-11
+
+- Publish the previously local opt-in graph-folder support: display explicitly selected top-level topic folders and all Markdown descendants directly, with inherited exclusive category colors and no import copies.
+- Add 18 original German IT learning notes covering SSH commands/keys/transfers, Bash, Git, networking, permissions, diagnostics, Docker, Python, backups, macOS automation and package updates. Each includes use cases, practical steps and primary-source references.
+- Keep personal vault settings and content out of the repository; the public learning notes are optional and are never installed or executed on plugin startup.
+
+## [1.25.1] – 2026-12-11
+
+- Explicit opt-in top-level vault folders in the read-only Synapsenraum, including their Markdown descendants and real Wikilinks.
+- Original paths determine exclusive inherited category colors; no imports, duplicate files or knowledge/AI publication.
+- Folder chooser, bounded reads, visible omissions and refresh on note changes.
+
 ## [Unreleased]
 
 ## [1.25.0] - 2026-12-11

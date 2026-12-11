@@ -220,3 +220,9 @@ Edit `main.js`, `styles.css`, tests and docs here. Bump `manifest.json`, `packag
 - [QMD](https://github.com/tobi/qmd), a possible optional search integration, not bundled.
 
 MIT, copyright 2026 NoanP. TaskFlow's original MIT notice is retained in [LICENSE](LICENSE). No third-party article text, private vault contents or external project code is included.
+
+## IT-Anleitungen (Deutsch)
+
+Eine optionale Sammlung aus 18 praktischen Notizen liegt unter [docs/it-guides](docs/it-guides). Einstieg: [IT-Wissen – Start hier](docs/it-guides/IT%2000%20-%20IT-Wissen%20-%20Start%20hier.md). Sie behandelt SSH, Bash, Git, Netzwerkdiagnose, Rechte, Logs, Docker, Python, Backups und Automatisierung mit Quellen und Anwendungsfällen. Die Notizen sind Lernmaterial; es wird kein Befehl automatisch ausgeführt.
+
+Für Obsidian die Markdown-Dateien bewusst in einen eigenen Themenordner kopieren und diesen über [Ordner im Synapsennetz](docs/GRAPH-FOLDERS.md) auswählen. Unterordner erben die Farbe des obersten Ordners. Keine automatische Übernahme fremder Vault-Dateien, keine Benutzerkonfiguration im Repository.

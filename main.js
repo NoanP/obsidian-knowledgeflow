@@ -514,9 +514,35 @@ class KnowledgeImport extends Modal{
 }
 
 // A read-only graph of real links between owned KnowledgeFlow notes. No inferred edges.
-function kbGraph(records,{sources=true,limit=180,focus=''}={}){
+// Opt-in ordinary vault notes are graph-only: never enter knowledge/search/AI records.
+function kbGraphFolders(value){
+ if(value===undefined)return [];
+ if(!Array.isArray(value)||value.length>64)throw Error('Invalid graph folder selection');
+ const seen=new Set();for(const folder of value){if(typeof folder!=='string'||!folder||folder.startsWith('.')||folder===KB_ROOT.split('/')[0]||folder!==folder.normalize('NFC')||kbGraphTopFolder(folder+'/note.md')!==folder||seen.has(folder))throw Error('Invalid graph folder selection');seen.add(folder);}
+ return [...seen].sort();
+}
+async function kbReadGraphFolders(plugin){
+ const records=[],issues=[];let folders;try{folders=kbGraphFolders(plugin.settings?.graphNoteFolders);}catch(e){return {records,issues:[{path:'',error:e.message}]};}
+ if(!folders.length)return {records,issues};
+ const files=plugin.app.vault.getMarkdownFiles().filter(f=>folders.includes(kbGraphTopFolder(f.path))&&!f.path.split('/').some(p=>p.startsWith('.'))).sort((a,b)=>a.path.localeCompare(b.path));
+ let total=0;for(const file of files){if(plugin.stopped)break;if(records.length>=500){issues.push({path:file.path,error:'Graph folder note limit (500)'});break;}
+  try{if(file.stat?.size>524288)throw Error('Graph note exceeds 512 KiB');const raw=await plugin.app.vault.read(file);if(raw.length>524288||total+raw.length>3000000)throw Error('Graph text limit');total+=raw.length;
+   const body=raw.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/,''),title=file.basename||file.path.split('/').pop().replace(/\.md$/i,'');records.push({file,raw,body,graphNote:1,meta:{id:'graph:'+file.path,title,kind:'note',state:'graph',related:[],sourceRefs:[]}});
+  }catch(e){issues.push({path:file.path,error:e.message});}
+ }
+ return {records,issues};
+}
+class KnowledgeGraphFolders extends Modal{
+ constructor(plugin){super(plugin.app);this.plugin=plugin;}
+ onOpen(){const c=this.contentEl;c.addClass('kf-editor-modal');c.createEl('h2',{text:kl('Ordner im Synapsennetz','Folders in synapse space')});c.createEl('p',{text:kl('Nur ausgewählte Themenordner und ihre Markdown-Notizen anzeigen. Originale bleiben unverändert. Keine Importkopien, Wissensfreigabe oder KI-Verarbeitung. Unterordner erben die Farbe des obersten Ordners.','Show only selected topic folders and their Markdown notes. Originals stay unchanged. No import copies, knowledge publication or AI processing. Subfolders inherit the top folder color.')});
+  const expected=JSON.stringify(this.plugin.settings.graphNoteFolders),chosen=new Set(kbGraphFolders(this.plugin.settings.graphNoteFolders)),folders=[...new Set(this.plugin.app.vault.getMarkdownFiles().map(f=>kbGraphTopFolder(f.path)).filter(f=>f&&!f.startsWith('.')&&f!==KB_ROOT.split('/')[0]))].sort(),error=c.createDiv({attr:{role:'alert'}});
+  for(const folder of folders){const label=c.createEl('label',{cls:'kf-kb-check'}),input=label.createEl('input',{type:'checkbox',attr:{'aria-label':folder}});input.checked=chosen.has(folder);label.createSpan({text:folder});input.onchange=()=>input.checked?chosen.add(folder):chosen.delete(folder);}
+  const save=button(c,kl('Ordnerauswahl übernehmen','Apply folder selection'),async()=>{save.disabled=true;try{await this.plugin.updateSettings(settings=>{if(JSON.stringify(settings.graphNoteFolders)!==expected)throw Error('Graph folder selection changed. Reopen.');settings.graphNoteFolders=kbGraphFolders([...chosen]);});await this.plugin.kbRefreshViews();this.close();}catch(e){error.setText(e.message);save.disabled=false;}},'kf-primary');
+ }
+}
+function kbGraph(records,{sources=true,limit=180,focus='',folders=[]}={}){
   limit=Math.max(1,Math.min(500,Number.isFinite(limit)?Math.floor(limit):180));
-  const eligible=records.filter(r=>r.meta.state==='published'||(sources&&r.meta.kind==='source'&&r.meta.state==='inbox')).filter(r=>r.file?.path?.startsWith(KB_ROOT+'/'));
+  const approved=kbGraphFolders(folders);const eligible=records.filter(r=>r.file?.path?.startsWith(KB_ROOT+'/')?(r.meta.state==='published'||(sources&&r.meta.kind==='source'&&r.meta.state==='inbox')):r.graphNote===1&&r.meta.state==='graph'&&approved.includes(kbGraphTopFolder(r.file?.path)));
   const byPath=new Map(eligible.map(r=>[r.file.path,r])),byId=new Map(),aliases=new Map(),edges=new Map();
   for(const r of eligible){if(r.meta.kind!=='source')byId.set(r.meta.id,r);for(const alias of [r.meta.title,r.file.path.replace(/\.md$/,''),r.file.path.split('/').pop().replace(/\.md$/,'')]){const key=alias.toLocaleLowerCase(),old=aliases.get(key);aliases.set(key,old===undefined||old===r?r:null);}}
   const connect=(a,b,type)=>{if(!b||a.file.path===b.file.path||!byPath.has(b.file.path))return;const pair=[a.file.path,b.file.path].sort(),key=JSON.stringify(pair),old=edges.get(key);if(old){if(!old.types.includes(type))old.types.push(type);}else edges.set(key,{source:pair[0],target:pair[1],types:[type]});};
@@ -574,7 +600,8 @@ function kbSynapseFit(nodes,camera,width,height,inset=0){const left=Math.max(0,M
 function kbSynapseMove(camera,dx,dy,pan=false){return {...camera,target:{...(camera.target||{x:0,y:0,z:0})},...(pan?{panX:camera.panX+dx,panY:camera.panY+dy}:{yaw:camera.yaw+dx*.008,pitch:camera.pitch+dy*.008})};}
 // Category colors are an explicit one-to-one user mapping. Never infer them from kind,
 // tags, project names, file paths, cluster geometry, document content, or demo colors.
-function kbGraphCategoryModel(graph,config){
+function kbGraphCategoryModel(graph,config,{folders=[]}={}){
+ const approvedFolders=kbGraphFolders(folders);
  const categories=[],byId=new Map(),byColor=new Map(),byName=new Set(),assignments=new Map(),errors=[];
  const fail=message=>errors.push(message);
  if(config!==undefined&&config!==null){
@@ -587,7 +614,7 @@ function kbGraphCategoryModel(graph,config){
     const category={id:c.id,name:c.name.trim(),color};byId.set(c.id,category);byColor.set(color,c.id);byName.add(category.name.toLowerCase());categories.push(category);
    }
    for(const a of config.assignments){
-    if(!a||typeof a.path!=='string'||!a.path.startsWith(KB_ROOT+'/')||a.path.includes('..')||a.path.includes('\\')||!a.path.endsWith('.md')||!byId.has(a.categoryId)||assignments.has(a.path)){fail('Missing, invalid or multiple category assignment');continue;}
+    if(!a||typeof a.path!=='string'||!(a.path.startsWith(KB_ROOT+'/')||approvedFolders.includes(kbGraphTopFolder(a.path)))||a.path.includes('..')||a.path.includes('\\')||!a.path.endsWith('.md')||!byId.has(a.categoryId)||assignments.has(a.path)){fail('Missing, invalid or multiple category assignment');continue;}
     assignments.set(a.path,a.categoryId);
    }
   }
@@ -630,7 +657,7 @@ function kbFolderGraphModel(plugin,graph){
  const config=plugin.settings?.graphCategories;
  // Explicit version-1 mappings remain supported for existing reviewed configurations.
  if(config?.version===1)return kbGraphCategoryModel(graph,config);
- const result=kbFolderCategoryConfig(graph,config),model=kbGraphCategoryModel(graph,result.mapping);
+ const result=kbFolderCategoryConfig(graph,config),model=kbGraphCategoryModel(graph,result.mapping,{folders:plugin.settings?.graphNoteFolders||[]});
  if(result.errors.length)return {...model,nodes:model.nodes.map(n=>({...n,categoryId:'',categoryColor:null,categoryName:''})),categories:[],unresolved:model.nodes.map(n=>n.id),categoryErrors:result.errors};
  if(typeof plugin.updateSettings==='function'&&!plugin.stopped&&!plugin.kbCategorySave&&JSON.stringify(config)!==JSON.stringify(result.registry)){
   const expected=JSON.stringify(config);plugin.kbCategorySave=Promise.resolve().then(()=>plugin.updateSettings(settings=>{if(JSON.stringify(settings.graphCategories)!==expected)throw Error('Folder category settings changed concurrently');settings.graphCategories=result.registry;})).catch(()=>{plugin.kbCategorySaveError=true;}).finally(()=>{plugin.kbCategorySave=null;});
@@ -663,9 +690,10 @@ function kbSynapseGL(canvas){
   }catch(_){cleanup();return null;}
 }
 function renderKnowledgeGraph(view,parent){
-  const doc=parent.ownerDocument,win=doc.defaultView,base=kbFolderGraphModel(view.plugin,kbGraph(view.plugin.knowledge||[],{sources:true,limit:500,focus:view.kbGraphSelected||''})),section=parent.createEl('section',{cls:'kf-graph3d',attr:{'aria-label':kl('Synapsenraum · dreidimensionales Wissensnetz','Synapse space · three-dimensional knowledge network')}});
+  const doc=parent.ownerDocument,win=doc.defaultView,base=kbFolderGraphModel(view.plugin,kbGraph([...(view.plugin.knowledge||[]),...(view.plugin.graphNotes||[])],{sources:true,limit:500,focus:view.kbGraphSelected||'',folders:view.plugin.settings?.graphNoteFolders||[]})),section=parent.createEl('section',{cls:'kf-graph3d',attr:{'aria-label':kl('Synapsenraum · dreidimensionales Wissensnetz','Synapse space · three-dimensional knowledge network')}});
   section.createEl('h2',{text:kl('Synapsenraum','Synapse space'),cls:'kf-synapse-title'});const tools=section.createEl('details',{cls:'kf-synapse-tools'});tools.createEl('summary',{text:kl('Netz erkunden','Explore network')});const heading=tools.createDiv({cls:'kf-graph3d-heading'});heading.createEl('h1',{text:kl('Synapsenraum','Synapse space')});heading.createSpan({text:'3D',cls:'kf-graph3d-badge'});
   const toolbar=tools.createDiv({cls:'kf-graph3d-toolbar'}),search=toolbar.createEl('input',{type:'search',placeholder:kl('Wissen suchen …','Search knowledge …'),attr:{'aria-label':kl('Wissensnetz durchsuchen','Search knowledge network')}});search.value=view.kbGraphQuery||'';
+  button(toolbar,kl('Ordner auswählen','Choose folders'),()=>new KnowledgeGraphFolders(view.plugin).open(),'kf-text-button');
   const picker=toolbar.createEl('select',{attr:{'aria-label':kl('Notiz auswählen','Choose a note')}}),filters=toolbar.createEl('details',{cls:'kf-graph3d-filters'});filters.createEl('summary',{text:kl('Ansicht & Filter','View & filters')});const filterBody=filters.createDiv();
   const toggle=(label,value,change)=>{const row=filterBody.createEl('label',{cls:'kf-kb-check'}),input=row.createEl('input',{type:'checkbox'});input.checked=value;row.createSpan({text:label});input.onchange=()=>change(input.checked);};
   toggle(kl('Quellen anzeigen','Show sources'),view.kbGraphSources!==false,value=>{view.kbGraphSources=value;rebuild();});toggle(kl('Unverknüpfte Notizen','Unlinked notes'),view.kbGraphOrphans!==false,value=>{view.kbGraphOrphans=value;rebuild();});toggle(kl('Beschriftungen anzeigen','Show labels'),view.kbGraphLabels===true,value=>{view.kbGraphLabels=value;schedule();});
@@ -675,6 +703,7 @@ function renderKnowledgeGraph(view,parent){
   const count=section.createDiv({cls:'kf-graph3d-count',attr:{role:'status','aria-live':'polite'}}),stage=section.createDiv({cls:'kf-graph3d-stage'}),canvas=stage.createEl('canvas',{attr:{role:'img',tabindex:'0','aria-label':kl('3D-Synapsenraum. Frei drehen und verschieben. Ziehen dreht; Umschalt, rechte Maustaste oder Verschieben-Modus bewegt das gesamte Netz. Mausrad zoomt.','3D synapse space. Freely orbit and pan. Drag rotates; Shift, right mouse button or Pan mode moves the whole network. Wheel zooms.')}});
   let gpu=kbSynapseGL(canvas),ctx=gpu?null:canvas.getContext('2d'),lost=false;
   const detail=stage.createEl('aside',{cls:'kf-graph3d-detail',attr:{'aria-label':kl('Ausgewählte Notiz','Selected note'),'aria-live':'polite'}}),status=stage.createDiv({cls:'kf-graph3d-empty'}),hoverLabel=stage.createDiv({cls:'kf-graph3d-hover'}),controls=stage.createDiv({cls:'kf-graph3d-controls'}),legend=section.createDiv({cls:'kf-synapse-legend',attr:{'aria-label':kl('Farben der übergeordneten Kategorien','Parent category colors')}});
+  if(view.plugin.graphNoteIssues?.length)legend.createSpan({text:view.plugin.graphNoteIssues.length+kl(' Ordnernotizen konnten nicht angezeigt werden.',' folder notes could not be displayed.'),attr:{role:'alert'}});
   for(const category of base.categories){const item=legend.createSpan();item.createSpan({cls:'kf-synapse-swatch',attr:{style:'background:'+category.color}});item.createSpan({text:category.name});}if(view.plugin.kbCategorySaveError)legend.createSpan({text:kl('Ordnerfarben konnten nicht gespeichert werden. Einstellungen prüfen.','Folder colors could not be saved. Review settings.'),attr:{role:'alert'}});if(base.categoryErrors.length||base.unresolved.length){const warning=legend.createSpan({text:base.categoryErrors.length?kl('Kategorie-Farben ungültig – Zuordnung prüfen.','Invalid category colors – review mapping.'):base.unresolved.length+kl(' ohne bestätigte Kategorie · grau, nicht zugeordnet',' without confirmed category · grey, unassigned')});warning.setAttribute('role','status');}
   const saved=kbSynapseCamera(view.kbGraphCamera);let camera=saved||{yaw:-.38,pitch:.18,zoom:1,panX:0,panY:0,target:{x:0,y:0,z:0}},initialized=!!saved,selected=view.kbGraphSelected||'',hovered='',graph={nodes:[],edges:[]},positions=[],projected=[],frame=0,closed=false,timer=null,width=1,height=1,drag=null,pinch=null,lastSelectionTime=0,lastSelectionId='';const pointers=new Map();let mode=view.kbGraphMoveMode==='pan'?'pan':'rotate';
   const persist=()=>{view.kbGraphCamera={...camera,target:{...camera.target}};canvas.setAttribute('data-kf-camera',JSON.stringify(view.kbGraphCamera));};
@@ -1315,9 +1344,9 @@ function installKnowledge(PluginClass,ViewClass){
     kbAsk(question,options){return kbAskKnowledge(this,question,options);},
     kbCheckQuality(){return kbQualityReport(this);},
     async kbScan(){
-      const generation=(this.kbGeneration||0)+1;this.kbGeneration=generation;if(this.kbJournalInvalid?.length){this.knowledge=[];this.knowledgeInvalid=this.kbJournalInvalid.map(item=>({...item,error:kl('Änderungsprotokoll prüfen: ','Review change log: ')+item.error}));return;}const records=[],invalid=[],pending=new Set((this.kbTransactions||[]).filter(e=>!e.done).flatMap(e=>e.paths||[]));
+      const generation=(this.kbGeneration||0)+1;this.kbGeneration=generation;if(this.kbJournalInvalid?.length){this.knowledge=[];this.graphNotes=[];this.graphNoteIssues=[];this.knowledgeInvalid=this.kbJournalInvalid.map(item=>({...item,error:kl('Änderungsprotokoll prüfen: ','Review change log: ')+item.error}));return;}const records=[],invalid=[],pending=new Set((this.kbTransactions||[]).filter(e=>!e.done).flatMap(e=>e.paths||[]));
       for(const file of this.app.vault.getMarkdownFiles().filter(f=>f.path.startsWith(KB_ROOT+'/')&&!f.path.startsWith(KB_ROOT+'/Protokoll/')&&!f.path.startsWith(KB_ROOT+'/Verlauf/')&&!f.path.startsWith(KB_JOURNAL+'/')&&!f.path.startsWith(KB_ROOT+'/DateiInbox/'))){try{if(pending.has(file.path))throw new Error(kl('Unterbrochene Änderung: im Änderungsprotokoll prüfen.','Interrupted transaction: review the change log.'));const raw=await this.app.vault.read(file);if(!raw.includes('knowledgeflowKnowledge:')&&!raw.includes('"knowledgeflowKnowledge"'))continue;const parsed=file.path.startsWith(KB_ROOT+'/NotizInbox/')?kbQuickDecode(raw,file.path):kbDecode(raw);if(parsed.meta.quickNote===1&&!file.path.startsWith(KB_ROOT+'/NotizInbox/'))throw Error('Quick note outside inbox');if(parsed.meta.kind==='source'&&await kbHash(parsed.body)!==parsed.meta.revision)throw new Error('Source text was changed');records.push({file,raw,...parsed});}catch(e){invalid.push({path:file.path,error:e.message});}}
-      if(this.kbGeneration!==generation||this.stopped)return;this.knowledge=records;this.knowledgeInvalid=invalid;
+      const graph=await kbReadGraphFolders(this);if(this.kbGeneration!==generation||this.stopped)return;this.graphNotes=graph.records;this.graphNoteIssues=graph.issues;this.knowledge=records;this.knowledgeInvalid=invalid;
     },
     async kbFolder(folder){let current='';for(const part of folder.split('/')){current=current?current+'/'+part:part;if(!this.app.vault.getAbstractFileByPath(current))await this.app.vault.createFolder(current);}},
     async kbFresh(){await this.kbScan();return this.knowledge||[];},
@@ -2216,6 +2245,7 @@ class KnowledgeFlow extends Plugin {
     this.addCommand({id:'topic-hubs',name:kl('Themenzentralen öffnen','Open topic hubs'),callback:async()=>{await this.open();this.app.workspace.getLeavesOfType(VIEW)[0]?.view.openKnowledge('topics');}});
     this.addCommand({id:'file-inbox',name:kl('Datei-Inbox öffnen','Open file inbox'),callback:async()=>{await this.open();this.app.workspace.getLeavesOfType(VIEW)[0]?.view.openKnowledge('files');}});
     this.addCommand({id:'knowledge-search',name:kl('Wissenssuche mit Belegen','Knowledge search with evidence'),callback:async()=>{await this.open();this.app.workspace.getLeavesOfType(VIEW)[0]?.view.openKnowledge('ask');}});
+    this.addCommand({id:'graph-folders',name:kl('Ordner im Synapsennetz auswählen','Select synapse-space folders'),callback:()=>new KnowledgeGraphFolders(this).open()});
     this.addCommand({id:'settings',name:'Settings',callback:()=>new SettingsModal(this).open()});
     uiLanguage=preferences(this.settings).language;
     const observer=new MutationObserver(()=>this.refreshPreferences());observer.observe(document.body,{attributes:true,attributeFilter:['class']});this.register(()=>observer.disconnect());
@@ -2324,7 +2354,7 @@ class KnowledgeFlow extends Plugin {
     }
     if(version!==this.scanVersion)return;
     if(await this.ensureRecurrences(tasks))return this.scan();
-    if(version!==this.scanVersion)return;const signature=JSON.stringify([today(),tasks.map(t=>[t.file.path,t.raw]).sort((a,b)=>a[0].localeCompare(b[0])),(this.knowledge||[]).map(r=>[r.file.path,r.raw]).sort((a,b)=>a[0].localeCompare(b[0])),this.knowledgeInvalid||[],this.kbTransactions||[],this.kbJournalInvalid||[]]);const changed=signature!==this.scanSignature;this.scanSignature=signature;this.tasks=tasks;if(changed)for(const leaf of this.app.workspace.getLeavesOfType(VIEW))leaf.view.render();if(invalid!==this.invalidCount&&invalid)new Notice(tfmt(tr("{0} Datei(en) im KnowledgeFlow-Ordner konnten nicht gelesen werden. Details in der Entwicklerkonsole."),invalid));this.invalidCount=invalid;
+    if(version!==this.scanVersion)return;const signature=JSON.stringify([today(),tasks.map(t=>[t.file.path,t.raw]).sort((a,b)=>a[0].localeCompare(b[0])),[...(this.knowledge||[]),...(this.graphNotes||[])].map(r=>[r.file.path,r.raw]).sort((a,b)=>a[0].localeCompare(b[0])),this.knowledgeInvalid||[],this.graphNoteIssues||[],this.kbTransactions||[],this.kbJournalInvalid||[]]);const changed=signature!==this.scanSignature;this.scanSignature=signature;this.tasks=tasks;if(changed)for(const leaf of this.app.workspace.getLeavesOfType(VIEW))leaf.view.render();if(invalid!==this.invalidCount&&invalid)new Notice(tfmt(tr("{0} Datei(en) im KnowledgeFlow-Ordner konnten nicht gelesen werden. Details in der Entwicklerkonsole."),invalid));this.invalidCount=invalid;
   }
   async ensureRecurrences(tasks,reference=today()){
     if(this.seriesEditing)return 0;
@@ -2402,7 +2432,7 @@ Object.assign(module.exports.testing,{kbAssistantContext});
 
 Object.assign(module.exports.testing,{kbStripLinks,kbWithLinks});
 
-Object.assign(module.exports.testing,{kbGraph,kbGraphExplore,kbGraphLayout3D,kbProject3D,kbFit3D,kbGraphHit,kbGraphCategoryModel,kbGraphNodeColor,kbGraphPointRadius,kbGraphTopFolder,kbFolderCategoryId,kbFolderCategoryConfig,kbFolderGraphModel,KB_FOLDER_PALETTE});
+Object.assign(module.exports.testing,{kbGraphFolders,kbReadGraphFolders,KnowledgeGraphFolders,kbGraph,kbGraphExplore,kbGraphLayout3D,kbProject3D,kbFit3D,kbGraphHit,kbGraphCategoryModel,kbGraphNodeColor,kbGraphPointRadius,kbGraphTopFolder,kbFolderCategoryId,kbFolderCategoryConfig,kbFolderGraphModel,KB_FOLDER_PALETTE});
 
 
 
