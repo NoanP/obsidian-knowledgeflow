@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.25.3] - 2026-12-15
+
+- Keep every real connection between visible Synapsenraum notes clearly visible before hover, in both WebGL and the perspective Canvas fallback.
+- Hover/selection still highlights related connections without dimming unrelated connections to near-black. Node categories, topology, filters and 3D camera controls are unchanged.
+
 ## [1.25.2] - 2026-12-11
 
 - Publish the previously local opt-in graph-folder support: display explicitly selected top-level topic folders and all Markdown descendants directly, with inherited exclusive category colors and no import copies.

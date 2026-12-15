@@ -55,3 +55,7 @@ Registry persistence uses the existing serialized settings update, preserves unr
 The point model remains genuinely three-dimensional. No orbits, galaxy textures, decorative stars or invented document nodes/edges. Deterministic seeded folder centers influence the existing force layout; full-model pan is unrestricted, with rotation, wheel/buttons/pinch zoom, keyboard access and camera persistence. Small real corpora remain sparse. A synthetic fixture can demonstrate multiple parents without adding fake production notes.
 
 Local browser preview and two loopback test cases require technical local-network permission. Where unavailable, record that limitation explicitly and distinguish CI and native production checks from an isolated browser rendering check. No claim of production-scale driver performance or mobile certification.
+
+## Dauerhaft sichtbare Verbindungen (1.25.3)
+
+Alle tatsächlichen Verbindungen zwischen den aktuell sichtbaren Notizen bleiben auch ohne Hover sichtbar. Beim Überfahren oder Auswählen werden zugehörige Linien weiterhin hervorgehoben; die übrigen Linien behalten ihre Grundsichtbarkeit. Das gilt für WebGL und die perspektivische Canvas-Ersatzdarstellung. Filter können weiterhin Notizen und deren Verbindungen ausblenden. Es werden keine zusätzlichen Beziehungen erzeugt.
