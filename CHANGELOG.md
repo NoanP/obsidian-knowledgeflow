@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.26.0] - 2026-12-17
+
+- Replace the task board and task archive with a compact continuous list: title, due date, priority and direct status selection. No draggable rows or uneven status columns.
+- Expand a task title to edit notes, toggle subtasks, inspect tags/linked knowledge, edit, open or archive/restore the task. Details load on demand; unsaved note drafts and expanded rows survive refreshes.
+- Preserve search, filters, sort preferences, recurrence/project exclusions, completion auto-archiving and all existing storage formats. Calendar and project workspaces remain unchanged.
+- Reflow rows in narrow panes without hiding task dates or priorities; retain semantic tables and keyboard-accessible actions.
+
 ## [1.25.3] - 2026-12-15
 
 - Keep every real connection between visible Synapsenraum notes clearly visible before hover, in both WebGL and the perspective Canvas fallback.

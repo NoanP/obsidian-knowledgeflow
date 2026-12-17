@@ -1,9 +1,9 @@
 {
   "id": "knowledgeflow",
   "name": "KnowledgeFlow",
-  "version": "1.25.3",
+  "version": "1.26.0",
   "minAppVersion": "1.7.2",
-  "description": "Quellen, geprüftes Wissen, Projekte, Kanban und Kalender in einer lokalen Markdown-Arbeitszentrale.",
+  "description": "Quellen, geprüftes Wissen, Projekte, Aufgabenliste und Kalender in einer lokalen Markdown-Arbeitszentrale.",
   "author": "NoanP",
   "authorUrl": "https://github.com/NoanP",
   "isDesktopOnly": false

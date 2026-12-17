@@ -169,7 +169,7 @@ See [graph research and design decisions](docs/GRAPH-RESEARCH.md) for the offici
 - **AI-assisted workflow:** prepare a work request from selected sources and manually pass it to an assistant of your choice. Paste its JSON proposal back into KnowledgeFlow; it stays a draft until reviewed. This manual workflow makes no provider calls. Version 1.9 separately adds an optional, disabled-by-default OpenAI queue with explicit data-transfer approval.
 - **Knowledge in work:** project knowledge view, linked knowledge pages on tasks, related pages and native wikilinks. Personal annotations remain separate from proposed content.
 - **History and health:** earlier record versions, loading previous page text as a fresh draft, operation logs, missing references, newer source revisions and duplicate titles. Health findings are review prompts, not a truth detector.
-- **TaskFlow-derived work tools:** graph-first homepage, interactive Kanban, projects, calendar, recurring tasks, filters, statistics, notes/subtasks, archive/trash and detailed settings. Gray interface with status and priority colors; eight action tiles plus a knowledge-workspace entry. New tasks remain a board action.
+- **TaskFlow-derived work tools:** graph-first homepage, compact task list, projects, calendar, recurring tasks, filters, statistics, notes/subtasks, archive/trash and detailed settings. Gray interface with status and priority colors; eight action tiles plus a knowledge-workspace entry. New tasks remain a board action.
 
 ## Workflow
 

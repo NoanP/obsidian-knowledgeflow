@@ -87,7 +87,7 @@ function startView(settings){const value=settings.preferences?.startView||settin
 const HOME_DESTINATIONS={
   settings:{label:'Settings',icon:'settings',description:'Design & Schrift'},
   projects:{label:'Projekte',icon:'folder-kanban',description:'Aufgaben bündeln und Fortschritt sehen',mode:'projects'},
-  board:{label:'Board',icon:'kanban-square',description:'Einzelaufgaben im Überblick',mode:'board'},
+  board:{label:'Aufgaben',icon:'list-todo',description:'Einzelaufgaben im Überblick',mode:'board'},
   planner:{label:'Tagesplaner',icon:'list-todo',description:'Den Arbeitstag planen',mode:'planner'},
   calendar:{label:'Kalender',icon:'calendar-days',description:'Termine und Zeitblöcke',mode:'planner',plannerMode:'calendar'},
   series:{label:'Wiederholtermine',icon:'repeat',description:'Serien zentral bearbeiten',mode:'board',boardMode:'series'},
@@ -1719,7 +1719,7 @@ class TaskView extends ItemView {
     const focus=active&&c.contains(active)&&active.dataset.kfFocus?{key:active.dataset.kfFocus,start:active.selectionStart,end:active.selectionEnd}:null;
     const scroll=c.scrollTop,oldCalendar=c.querySelector('.kf-calendar-scroll');
     if(oldCalendar?.dataset.rangeKey)this.calendarViewport={key:oldCalendar.dataset.rangeKey,top:oldCalendar.scrollTop,left:oldCalendar.scrollLeft};
-    c.empty();c.addClass('kf-root');c.classList.toggle('kf-network-home',this.mode==='home'&&!this.showArchive);applyPreferences(c,this.plugin);
+    c.empty();c.addClass('kf-root');c.classList.toggle('kf-network-home',this.mode==='home'&&!this.showArchive);c.classList.toggle('kf-list-workspace',this.mode==='board'&&this.boardMode!=='series'&&!(this.showArchive&&this.archiveMode==='trash'));applyPreferences(c,this.plugin);
     const all=tasksForView(this.plugin.tasks.filter(t=>this.mode==='stats'&&!this.showArchive?(!t.meta.archived||t.meta.status==='done'):!!t.meta.archived===this.showArchive),this.mode,this.plannerMode,this.showArchive),s=summarize(all);
     const shell=c.createDiv({cls:'kf-shell'});
     const workspace=shell.createDiv({cls:'kf-workspace'});
@@ -1749,8 +1749,8 @@ class TaskView extends ItemView {
     }
     if(this.mode==='knowledge'){this.renderKnowledge(main);}else if(this.mode==='projects'){this.renderProjects(main);}else if(this.showArchive&&this.archiveMode==='trash'){this.renderTrash(main);}else if(this.mode==='home'&&!this.showArchive){this.renderHome(main,all,presets);}else if(managingSeries){this.renderSeries(main);}else{
     const toolbar=main.createDiv({cls:'kf-toolbar'});
-    toolbar.createSpan({text:this.mode==='planner'?tr('FOKUS FÜR DEN TAG · ÜBERBLICK FÜR DIE WOCHE'):this.mode==='stats'?tr('STATISTIK'):tr('KANBAN / ')+(this.showArchive?tr('ARCHIV'):tr('ALLE AUFGABEN')),cls:'kf-eyebrow'});
-    if(this.showArchive)button(toolbar,this.mode==='stats'?'Kanban':tr('Statistik'),()=>{this.mode=this.mode==='stats'?'board':'stats';this.render();},'kf-text-button');
+    toolbar.createSpan({text:this.mode==='planner'?tr('FOKUS FÜR DEN TAG · ÜBERBLICK FÜR DIE WOCHE'):this.mode==='stats'?tr('STATISTIK'):kl('AUFGABENLISTE / ','TASK LIST / ')+(this.showArchive?tr('ARCHIV'):tr('ALLE AUFGABEN')),cls:'kf-eyebrow'});
+    if(this.showArchive)button(toolbar,this.mode==='stats'?kl('Aufgabenliste','Task list'):tr('Statistik'),()=>{this.mode=this.mode==='stats'?'board':'stats';this.render();},'kf-text-button');
     const filters=toolbar.createDiv({cls:'kf-filters'});
     const search=filters.createEl('input',{type:'search',placeholder:tr('Todos durchsuchen …'),cls:'kf-search'});search.value=this.query;search.dataset.kfFocus='search';search.setAttribute('aria-label',tr('Aufgaben suchen'));search.setAttribute('title',tr('Titel, Notizen, Teilaufgaben, Tags und Daten durchsuchen · mehrere Begriffe kombinieren'));
     const activeCount=[this.projectFilter,this.tag,this.statusFilter,this.priorityFilter,this.dueFilter].filter(Boolean).length;
@@ -1939,7 +1939,40 @@ class TaskView extends ItemView {
     if(active&&!tasks.length){c.createDiv({text:tr('Keine passenden Aufgaben. Ändere die Suche oder setze die Filter zurück.'),cls:'kf-filter-empty'});if(this.mode==='board')return;}
     if(this.mode==='stats'){this.renderStats(c,tasks);return;}
     if(this.mode==='planner'){this.renderPlanner(c,tasks);return;}
-    this.renderBoard(c,tasks);
+    this.renderTaskList(c,tasks);
+  }
+  renderTaskList(c,tasks){
+    tasks=sortedTasks(tasksForView(tasks,'board',this.plannerMode,this.showArchive),effectivePreferences(this.plugin).sort);
+    const table=c.createEl('table',{cls:'kf-task-list',attr:{'aria-label':kl('Aufgabenliste','Task list')}}),head=table.createEl('thead').createEl('tr');
+    for(const label of [tr('Aufgabe'),tr('Fälligkeit'),tr('Priorität'),'Status'])head.createEl('th',{text:label,attr:{scope:'col'}});
+    const body=table.createEl('tbody');this.listTaskDetails??=new Set();
+    for(const task of tasks){
+      const priority=Object.hasOwn(PRIORITIES,task.meta.priority)?task.meta.priority:'normal',path=task.file.path;
+      const row=body.createEl('tr',{cls:`kf-task-row kf-priority-${priority} kf-status-${task.meta.status}`});row.dataset.path=path;
+      const name=row.createEl('td',{cls:'kf-task-name'}),panelId='kf-task-details-'+crypto.randomUUID();
+      const expanded=this.listTaskDetails.has(path)||this.noteDrafts.has(path),toggle=button(name,'',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));marker.setText(open?'▾':'▸');details.hidden=!open;if(open){this.listTaskDetails.add(path);load();}else this.listTaskDetails.delete(path);},'kf-task-expand');
+      toggle.setAttribute('aria-expanded',String(expanded));toggle.setAttribute('aria-controls',panelId);toggle.dataset.kfFocus='task-details-'+encodeURIComponent(path);
+      const marker=toggle.createSpan({text:expanded?'▾':'▸',cls:'kf-task-chevron',attr:{'aria-hidden':'true'}});toggle.createSpan({text:task.meta.title,cls:'kf-task-name-text'});
+      const subs=subtasks(task.body);if(subs.length)name.createSpan({text:subs.filter(s=>s[1]!==' ').length+'/'+subs.length,cls:'kf-task-subcount',attr:{'aria-label':tr('Teilaufgaben')+' · '+subs.filter(s=>s[1]!==' ').length+'/'+subs.length}});
+      const date=row.createEl('td',{cls:'kf-task-date'}),due=duePresentation(task);date.createSpan({text:due.label,cls:'kf-task-due kf-task-due-'+due.kind});
+      if(validDay(dateValue(task.meta.scheduled)))date.createSpan({text:tr('Geplant ')+dateValue(task.meta.scheduled)+(task.meta.scheduledTime?' · '+task.meta.scheduledTime:''),cls:'kf-task-scheduled'});
+      row.createEl('td',{cls:'kf-task-priority'}).createSpan({text:(priority==='high'?'↑ ':priority==='low'?'↓ ':'– ')+PRIORITIES[priority],cls:'kf-task-priority-text'});
+      const status=row.createEl('td',{cls:'kf-task-status'}),select=status.createEl('select',{attr:{'aria-label':tr('Status für ')+task.meta.title}});for(const [value,text]of Object.entries(STATES))select.createEl('option',{value,text});select.value=task.meta.status;select.disabled=!!this.pendingPath;select.dataset.kfFocus='task-status-'+encodeURIComponent(path);
+      select.onchange=async()=>{if(this.pendingPath){select.value=task.meta.status;return;}select.disabled=true;try{await this.setStatus(task,select.value);}finally{if(select.isConnected)select.disabled=false;}};
+      const details=body.createEl('tr',{cls:'kf-task-detail-row'});details.id=panelId;details.hidden=!expanded;
+      const cell=details.createEl('td',{attr:{colspan:'4'}});let loaded=false;
+      const load=()=>{if(loaded)return;loaded=true;const panel=cell.createDiv({cls:'kf-task-detail-content'});
+        this.cardNote(panel,task);this.taskSubtasks(panel,task);const repeatLabel=recurrenceLabel(task.meta);if(repeatLabel)panel.createDiv({text:repeatLabel,cls:'kf-recurrence-label'});
+        if((task.meta.tags||[]).length){const tags=panel.createDiv({cls:'kf-tags'});for(const tag of task.meta.tags)tags.createSpan({text:'#'+tag});}
+        if(task.meta.knowledgeflowProject){const project=projects(this.plugin.settings).find(p=>p.id===task.meta.knowledgeflowProject);panel.createDiv({text:tr('Projekt · ')+(project?.name||tr('Unbekanntes Projekt')),cls:'kf-muted'});}
+        if((task.meta.knowledgeRefs||[]).length){const links=panel.createEl('details',{cls:'kf-knowledge-relations'});links.createEl('summary',{text:kl('Verknüpftes Wissen','Linked knowledge')});for(const id of task.meta.knowledgeRefs){const page=(this.plugin.knowledge||[]).find(r=>r.meta.id===id&&r.meta.state==='published');if(page)button(links,'↗ '+page.meta.title,()=>this.app.workspace.getLeaf(true).openFile(page.file),'kf-text-button');else links.createEl('p',{text:kl('Verknüpfte Notiz nicht verfügbar','Linked note unavailable')});}}
+        const actions=panel.createDiv({cls:'kf-task-detail-actions'});button(actions,tr('Bearbeiten'),()=>new TaskEditor(this.plugin,task).open(),'kf-text-button');button(actions,tr('In Obsidian öffnen'),()=>this.app.workspace.getLeaf(false).openFile(task.file),'kf-text-button');
+        button(actions,task.meta.archived?tr('Wiederherstellen'):tr('Archivieren'),async()=>{try{await this.plugin.change(task,m=>{m.archived=!m.archived;if(!m.archived){delete m.recurrenceSkipped;if(m.status==='done')m.status='open';}});}catch(e){report(e);}},'kf-text-button');
+      };
+      if(expanded)load();
+    }
+    if(!tasks.length)body.createEl('tr').createEl('td',{text:tr('Keine Aufgaben'),cls:'kf-task-list-empty',attr:{colspan:'4'}});
+    const live=c.createDiv({cls:'kf-live',attr:{'aria-live':'polite',role:'status'}});if(this.lastMove)live.setText(this.lastMove);
   }
   renderBoard(c,tasks,groupBy='status'){
     tasks=sortedTasks(tasksForView(tasks,this.mode==='planner'?'planner':'board',this.plannerMode,this.showArchive),effectivePreferences(this.plugin).sort);
@@ -1970,7 +2003,7 @@ class TaskView extends ItemView {
     this.pendingPath=task.file.path;this.contentEl.setAttribute('aria-busy','true');
     try{await this.plugin.change(task.originalTask||task,m=>{if(task.calendarAutomatic&&status==='done'&&!validDay(dateValue(m.scheduled))){assignDay(m,dateValue(task.meta.scheduled));delete m.scheduledTime;}m.status=status;});this.lastMove=task.meta.title+' → '+STATES[status];const live=this.contentEl.querySelector('.kf-live');if(live)live.setText(this.lastMove);}
     catch(e){report(e);this.render();}
-    finally{this.pendingPath=null;this.contentEl.removeAttribute('aria-busy');for(const check of this.contentEl.querySelectorAll('.kf-home-task>input[type="checkbox"]'))check.disabled=false;}
+    finally{this.pendingPath=null;this.contentEl.removeAttribute('aria-busy');for(const check of this.contentEl.querySelectorAll('.kf-home-task>input[type="checkbox"]'))check.disabled=false;for(const select of this.contentEl.querySelectorAll('.kf-task-status select'))select.disabled=false;}
   }
   card(col,t){
     const priority=Object.hasOwn(PRIORITIES,t.meta.priority)?t.meta.priority:'normal';
@@ -1986,6 +2019,15 @@ class TaskView extends ItemView {
     const due=duePresentation(t);card.createDiv({text:due.label,cls:'kf-due kf-due-'+due.kind});
     const repeatLabel=recurrenceLabel(t.meta);if(repeatLabel)card.createDiv({text:repeatLabel,cls:'kf-recurrence-label'});
     this.cardNote(card,t);
+    this.taskSubtasks(card,t);
+    const controls=card.createDiv({cls:'kf-card-actions'});const select=controls.createEl('select');select.setAttribute('aria-label',tr('Status für ')+t.meta.title);
+    for(const [value,text]of Object.entries(STATES))select.createEl('option',{value,text});select.value=t.meta.status;
+    select.onchange=()=>{if(this.pendingPath){select.value=t.meta.status;return;}select.disabled=true;this.setStatus(t,select.value);};
+    button(controls,tr('In Obsidian öffnen'),()=>this.app.workspace.getLeaf(false).openFile(t.file),'kf-text-button');
+    button(controls,t.meta.archived?tr('Wiederherstellen'):tr('Archivieren'),async()=>{try{await this.plugin.change(t,m=>{m.archived=!m.archived;if(!m.archived){delete m.recurrenceSkipped;if(m.status==='done')m.status='open';}});}catch(e){report(e);}},'kf-text-button');
+    return card;
+  }
+  taskSubtasks(card,t){
     const subs=subtasks(t.body);
     if(subs.length){
       const panelId='kf-subtasks-'+crypto.randomUUID(),expanded=this.expandedTasks.has(t.file.path);
@@ -1995,12 +2037,6 @@ class TaskView extends ItemView {
       const panel=card.createDiv({cls:'kf-subtasks-panel'});panel.id=panelId;panel.hidden=!expanded;
       subs.forEach((sub,index)=>{const label=panel.createEl('label',{cls:'kf-subtask'}),check=label.createEl('input',{type:'checkbox'});check.checked=sub[1]!==' ';label.createSpan({text:sub[2]});check.onchange=async()=>{check.disabled=true;try{await this.plugin.change(t,()=>{},body=>toggleSubtask(body,index),t.raw);}catch(e){report(e);this.render();}};});
     }
-    const controls=card.createDiv({cls:'kf-card-actions'});const select=controls.createEl('select');select.setAttribute('aria-label',tr('Status für ')+t.meta.title);
-    for(const [value,text]of Object.entries(STATES))select.createEl('option',{value,text});select.value=t.meta.status;
-    select.onchange=()=>{if(this.pendingPath){select.value=t.meta.status;return;}select.disabled=true;this.setStatus(t,select.value);};
-    button(controls,tr('In Obsidian öffnen'),()=>this.app.workspace.getLeaf(false).openFile(t.file),'kf-text-button');
-    button(controls,t.meta.archived?tr('Wiederherstellen'):tr('Archivieren'),async()=>{try{await this.plugin.change(t,m=>{m.archived=!m.archived;if(!m.archived){delete m.recurrenceSkipped;if(m.status==='done')m.status='open';}});}catch(e){report(e);}},'kf-text-button');
-    return card;
   }
   cardNote(card,task){
     const field=noteField(task.body),draft=this.noteDrafts.get(task.file.path);

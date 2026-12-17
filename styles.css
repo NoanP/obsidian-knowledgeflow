@@ -1,4 +1,46 @@
 /* KnowledgeFlow: neutral surfaces; semantic colors only for status and priority. */
+/* Compact task list: one continuous flow, no draggable rows or nested scrolling. */
+.kf-list-workspace .kf-main{padding-top:20px;padding-bottom:24px}
+.kf-list-workspace .kf-home-navigation{margin-bottom:10px}
+.kf-list-workspace .kf-header{margin-bottom:10px}
+.kf-root.kf-list-workspace .kf-header h1{font-size:calc(var(--kf-font-size,14px) * 1.7)!important}
+.kf-root.kf-list-workspace .kf-subtitle{margin-top:3px!important}
+.kf-list-workspace .kf-planner-modes{padding:3px;margin-bottom:10px}
+.kf-root.kf-list-workspace .kf-planner-mode{padding:5px 9px}
+.kf-list-workspace .kf-summary{margin-bottom:8px;gap:14px}
+.kf-list-workspace .kf-focusbar{margin-bottom:10px;padding:5px 10px}
+.kf-list-workspace .kf-toolbar{margin-bottom:8px}
+.kf-list-workspace .kf-filter-info{margin:6px 0;font-size:calc(var(--kf-font-size,14px) * .785714)}
+.kf-root table.kf-task-list{width:100%;table-layout:fixed;border-collapse:collapse;border-spacing:0;margin:0;font-size:calc(var(--kf-font-size,14px) * .928571);background:transparent}
+.kf-root .kf-task-list th{font-size:calc(var(--kf-font-size,14px) * .785714);font-weight:500;color:var(--kf-quiet);text-align:left;padding:8px;border:0;border-bottom:1px solid var(--kf-line);background:transparent}
+.kf-root .kf-task-list th:nth-child(1){width:44%}.kf-root .kf-task-list th:nth-child(2){width:24%}.kf-root .kf-task-list th:nth-child(3){width:13%}.kf-root .kf-task-list th:nth-child(4){width:19%}
+.kf-root .kf-task-list td{padding:3px 8px;border:0;border-bottom:1px solid var(--kf-line);vertical-align:middle;background:transparent;overflow-wrap:anywhere}
+.kf-root .kf-task-list .kf-task-row{background:transparent;cursor:default}
+.kf-root .kf-task-list .kf-task-row:hover{background:var(--kf-control-soft)}
+.kf-root button.kf-task-expand{display:inline-flex;align-items:center;gap:7px;max-width:100%;border:0;box-shadow:none;background:transparent;color:var(--kf-task-title,var(--kf-ink));font:inherit;font-weight:500;padding:3px 0;margin:0;text-align:left;height:auto;white-space:normal;line-height:1.4}
+.kf-root button.kf-task-expand:hover .kf-task-name-text{text-decoration:underline;text-underline-offset:3px}
+.kf-task-name-text{min-width:0;overflow-wrap:anywhere}.kf-task-chevron{color:var(--kf-quiet);flex-shrink:0;width:10px}
+.kf-task-subcount{font-size:calc(var(--kf-font-size,14px) * .714286);color:var(--kf-quiet);white-space:nowrap;margin-left:8px}
+.kf-task-date{color:var(--kf-quiet);font-size:calc(var(--kf-font-size,14px) * .785714)}
+.kf-task-due-late{font-weight:650;color:var(--kf-ink);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.kf-task-scheduled{display:block;font-size:calc(var(--kf-font-size,14px) * .714286);margin-top:2px}
+.kf-task-priority-text{color:var(--kf-priority-color);font-size:calc(var(--kf-font-size,14px) * .785714);font-weight:600}
+.kf-root .kf-task-status select{height:auto;min-height:29px;width:100%;max-width:150px;background:color-mix(in srgb,var(--kf-status-color) 9%,var(--kf-surface));color:var(--kf-status-color);border:1px solid color-mix(in srgb,var(--kf-status-color) 45%,var(--kf-line));border-radius:5px;font-size:calc(var(--kf-font-size,14px) * .785714);font-weight:600;padding:4px 6px;box-shadow:none}
+.kf-task-detail-row[hidden]{display:none!important}
+.kf-root .kf-task-list .kf-task-detail-row>td{padding:0 8px 12px;background:var(--kf-surface)}
+.kf-task-detail-content{padding:4px 12px 10px;border-left:2px solid var(--kf-line);max-width:920px}
+.kf-task-detail-content .kf-card-note{margin-top:8px}.kf-task-detail-content .kf-card-note-input{min-height:72px}
+.kf-task-detail-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.kf-task-list-empty{color:var(--kf-quiet);text-align:center;padding:24px!important}
+@container knowledgeflow (max-width:650px){
+ .kf-root .kf-task-list thead{display:none}
+ .kf-root .kf-task-list,.kf-root .kf-task-list tbody{display:block}
+ .kf-root .kf-task-list .kf-task-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,30%);gap:5px 8px;padding:10px 0;border-bottom:1px solid var(--kf-line)}
+ .kf-root .kf-task-list .kf-task-row>td{border:0;padding:0 4px}
+ .kf-task-name{grid-column:1;grid-row:1}.kf-task-date{grid-column:1;grid-row:2}.kf-task-priority{grid-column:2;grid-row:2}.kf-task-status{grid-column:2;grid-row:1}
+ .kf-task-detail-row,.kf-task-detail-row>td{display:block;width:100%}.kf-task-detail-content{padding:4px 8px 10px}
+}
+@media(pointer:coarse){.kf-root button.kf-task-expand,.kf-root .kf-task-status select{min-height:44px}.kf-task-detail-actions button{min-height:44px}}
 .kf-root,.kf-editor-modal{--kf-surface:var(--background-primary,#fff);--kf-canvas:var(--background-primary,#fff);--kf-line:var(--background-modifier-border,#d0d0d0);--kf-ink:var(--text-normal,#252525);--kf-quiet:var(--text-muted,#666);--kf-control-soft:#eeeeee;--kf-control:#e0e0e0;--kf-control-line:#aaa;--kf-control-ink:#303030;--kf-status-open:#2466a8;--kf-status-progress:#865b00;--kf-status-delayed:#7653b4;--kf-status-done:#287344;--kf-priority-high:#aa3748;--kf-priority-normal:#88551d;--kf-priority-low:#286c7b;--kf-late-bg:var(--kf-control-soft);--kf-late-ink:var(--kf-ink);--kf-today-bg:var(--kf-control-soft);--kf-today-ink:var(--kf-ink);--interactive-accent:#777;--interactive-accent-hover:#888;--text-accent:var(--kf-ink);--text-accent-hover:var(--kf-ink);--checkbox-color:#777;--checkbox-color-hover:#888;--checkbox-marker-color:#fff;--kf-lift-shadow:0 12px 24px #0002;color:var(--kf-ink);font-family:var(--kf-font-family,var(--font-interface));font-size:calc(var(--kf-font-size,14px) * 1.0);line-height:1.5;accent-color:#777}
 .theme-dark .kf-root,.theme-dark .kf-editor-modal{--kf-control-soft:#2b2b2b;--kf-control:#383838;--kf-control-line:#727272;--kf-control-ink:#e8e8e8;--kf-status-open:#8cbbef;--kf-status-progress:#e4c16a;--kf-status-delayed:#c2a5ed;--kf-status-done:#91d1a5;--kf-priority-high:#f0a1ac;--kf-priority-normal:#e5bb89;--kf-priority-low:#93cbd6;--kf-lift-shadow:0 12px 24px #0005}
 .view-content.kf-root,.kf-root{padding:0!important;margin:0!important;width:100%!important;max-width:none!important;container-type:inline-size;container-name:knowledgeflow;background:var(--background-primary,var(--kf-canvas))!important;overflow:auto}
