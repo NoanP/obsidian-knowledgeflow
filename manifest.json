@@ -1,7 +1,7 @@
 {
   "id": "knowledgeflow",
   "name": "KnowledgeFlow",
-  "version": "1.26.0",
+  "version": "1.27.0",
   "minAppVersion": "1.7.2",
   "description": "Quellen, geprüftes Wissen, Projekte, Aufgabenliste und Kalender in einer lokalen Markdown-Arbeitszentrale.",
   "author": "NoanP",

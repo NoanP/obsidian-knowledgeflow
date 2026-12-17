@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.27.0] - 2026-12-17
+
+- Add explicit folder-category hubs and dashed membership connections to every visible assigned graph note/source. Keep category counts separate from document and content-edge counts; offer category visibility and connection-type filters. Hubs represent real assigned categories, never invented documents.
+- Add graph-wide local link suggestions for eligible sources, published knowledge and explicitly selected topic-folder notes. Show matching words/concepts and exact paired excerpts; start unchecked, require a separate frozen preview and explicit approval. No provider calls or automatic semantic edges.
+- Persist approved graph-only relations separately from immutable originals through a versioned, vault-bound write-ahead journal with endpoint hashes, conflict checks, idempotent pair identities, quarantine and explicit recovery. Preserve existing journal validators.
+- Solid content links and category-colored dashed membership lines remain distinct in WebGL and the perspective fallback. Preserve exclusive document colors and 3D pan/zoom/rotation through filtering.
+
 ## [1.26.0] - 2026-12-17
 
 - Replace the task board and task archive with a compact continuous list: title, due date, priority and direct status selection. No draggable rows or uneven status columns.

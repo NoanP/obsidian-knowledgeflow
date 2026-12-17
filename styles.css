@@ -1,4 +1,7 @@
 /* KnowledgeFlow: neutral surfaces; semantic colors only for status and priority. */
+.kf-graph-edge-legend{position:absolute;top:48px;left:18px;right:18px;z-index:3;display:flex;flex-wrap:wrap;gap:4px 20px;padding:4px 7px;width:fit-content;max-width:calc(100% - 36px);border-radius:4px;background:color-mix(in srgb,var(--background-primary) 86%,transparent);color:var(--kf-quiet);font-size:10px;line-height:1.5;pointer-events:none}
+.kf-link-review select{max-width:100%;width:100%;margin:10px 0}
+.kf-link-candidate{overflow-wrap:anywhere}
 /* Compact task list: one continuous flow, no draggable rows or nested scrolling. */
 .kf-list-workspace .kf-main{padding-top:20px;padding-bottom:24px}
 .kf-list-workspace .kf-home-navigation{margin-bottom:10px}

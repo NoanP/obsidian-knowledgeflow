@@ -59,3 +59,7 @@ Local browser preview and two loopback test cases require technical local-networ
 ## Dauerhaft sichtbare Verbindungen (1.25.3)
 
 Alle tatsächlichen Verbindungen zwischen den aktuell sichtbaren Notizen bleiben auch ohne Hover sichtbar. Beim Überfahren oder Auswählen werden zugehörige Linien weiterhin hervorgehoben; die übrigen Linien behalten ihre Grundsichtbarkeit. Das gilt für WebGL und die perspektivische Canvas-Ersatzdarstellung. Filter können weiterhin Notizen und deren Verbindungen ausblenden. Es werden keine zusätzlichen Beziehungen erzeugt.
+
+## Kategorien und geprüfte Inhalte (1.27)
+
+Zusätzlich zu echten Dokumentpunkten gibt es nun ausdrücklich autorisierte Kategoriepunkte für tatsächlich dargestellte übergeordnete Ordner. Gestrichelte Mitgliedschaftslinien sind eine eigene Strukturebene; durchgezogene Inhaltslinien benötigen vorhandene Links oder eine separate Nutzerfreigabe. Kategorien sind keine Wissensnotizen und haben getrennte Zähler. Vorschläge und Freigaben: [GRAPH-CONNECTIONS.md](GRAPH-CONNECTIONS.md).

@@ -226,3 +226,7 @@ MIT, copyright 2026 NoanP. TaskFlow's original MIT notice is retained in [LICENS
 Eine optionale Sammlung aus 18 praktischen Notizen liegt unter [docs/it-guides](docs/it-guides). Einstieg: [IT-Wissen – Start hier](docs/it-guides/IT%2000%20-%20IT-Wissen%20-%20Start%20hier.md). Sie behandelt SSH, Bash, Git, Netzwerkdiagnose, Rechte, Logs, Docker, Python, Backups und Automatisierung mit Quellen und Anwendungsfällen. Die Notizen sind Lernmaterial; es wird kein Befehl automatisch ausgeführt.
 
 Für Obsidian die Markdown-Dateien bewusst in einen eigenen Themenordner kopieren und diesen über [Ordner im Synapsennetz](docs/GRAPH-FOLDERS.md) auswählen. Unterordner erben die Farbe des obersten Ordners. Keine automatische Übernahme fremder Vault-Dateien, keine Benutzerkonfiguration im Repository.
+
+### Category and content connections (1.27)
+
+Synapse space now distinguishes dashed parent-folder membership from solid real/approved content relationships. Category hubs represent actual mapped folders; document colors remain inherited. Graph-wide local suggestions cover eligible imported sources and explicitly selected topic-folder notes, with paired excerpts, unchecked selection, a frozen preview and separate approval. Originals remain unchanged; approved graph-only relations have endpoint pins, conflict checks and recoverable journal metadata. See [Graph connections](docs/GRAPH-CONNECTIONS.md) for scope, limits and review steps.
